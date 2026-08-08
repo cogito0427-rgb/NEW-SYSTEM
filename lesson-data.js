@@ -1,34 +1,143 @@
 const lessonData = [
     {
-        lesson: 1,
-        title: "第1課",
+        lesson: "準備段階",
+        title: "ひらがな・教室の言葉",
         days: [
             {
                 day: 1,
                 categories: {
-                    grammar: [
-                        "001：[名詞] は [名詞 / 動詞辞書形 こと] です",
-                        "002：[辞書形 / ない形] ようになります / くなります",
-                        "003：[名詞 / 形容詞 / 動詞] が、...（逆接）"
+                    verbs: [
+                        { text: "とります（出席を〜）", reading: "とります（しゅっせきを〜）", en: "take (attendance)", zh: "記錄（出席）" },
+                        { text: "聞きます（○○さんに〜）", reading: "ききます（○○さんに〜）", en: "ask (someone)", zh: "詢問（某人）" },
+                        { text: "します（テストを〜）", reading: "します（テストを〜）", en: "do (take a test)", zh: "做（考試）" },
+                        { text: "集めます（テストを〜）", reading: "あつめます（テストを〜）", en: "collect (tests)", zh: "收集（考試）" },
+                        { text: "始めます（授業を〜）", reading: "はじめます（じゅぎょうを〜）", en: "start (class)", zh: "開始（上課）" },
+                        { text: "終わります（授業を〜）", reading: "おわります（じゅぎょうを〜）", en: "end (class)", zh: "結束（下課）" },
+                        { text: "あります（宿題が〜）", reading: "あります（しゅくだいが〜）", en: "there is (homework)", zh: "有（作業）" }
                     ],
+                    expressions: [
+                        { text: "休憩しましょう", reading: "きゅうけいしましょう", en: "Let's take a break", zh: "讓我們休息一下吧" },
+                        { text: "ゆっくり言ってください", reading: "ゆっくりいってください", en: "Please speak slowly", zh: "請說慢一點" },
+                        { text: "もう一度言ってください", reading: "もういちどいってください", en: "Please say it again", zh: "請再說一次" },
+                        { text: "もう一度お願いします", reading: "もういちどおねがいします", en: "Please do it again", zh: "請再做一次" },
+                        { text: "また来週（明日）", reading: "またらいしゅう（あした）", en: "See you next week (tomorrow)", zh: "下週（明天）見" },
+                        { text: "おはようございます", reading: "おはようございます", en: "Good morning", zh: "早安" },
+                        { text: "こんにちは", reading: "こんにちは", en: "Good afternoon", zh: "你好" },
+                        { text: "こんばんは", reading: "こんばんは", en: "Good evening", zh: "晚安" },
+                        { text: "おやすみなさい", reading: "おやすみなさい", en: "Good night", zh: "晚安（睡覺前）" },
+                        { text: "さようなら", reading: "さようなら", en: "Goodbye", zh: "再見" },
+                        { text: "ありがとうございます", reading: "ありがとうございます", en: "Thank you very much", zh: "非常謝謝" },
+                        { text: "すみません", reading: "すみません", en: "Excuse me / I'm sorry", zh: "不好意思／對不起" },
+                        { text: "失礼します", reading: "しつれいします", en: "Excuse me (entering/leaving)", zh: "失禮了" }
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        lesson: 1,
+        title: "はじめまして",
+        days: [
+            {
+                day: 1,
+                categories: {
+                    grammar: ["001「は〜です」", "002「の（所属）」", "003「〜から来ました」", "004「〜ですか」"],
                     nouns: [
-                        { text: "趣味", reading: "しゅみ", en: "hobby", zh: "愛好" },
-                        { text: "目標", reading: "もくひょう", en: "goal", zh: "目標" },
-                        { text: "夢", reading: "ゆめ", en: "dream", zh: "夢想" },
-                        { text: "将来", reading: "しょうらい", en: "future", zh: "將來" },
-                        { text: "研究者", reading: "けんきゅうしゃ", en: "researcher", zh: "研究員" },
-                        { text: "弁護士", reading: "べんごし", en: "lawyer", zh: "律師" },
-                        { text: "主婦", reading: "しゅふ", en: "housewife", zh: "家庭主婦" },
-                        { text: "自分", reading: "じぶん", en: "self", zh: "自己" },
-                        { text: "読書", reading: "どくしょ", en: "reading", zh: "閱讀" },
-                        { text: "字", reading: "じ", en: "character", zh: "字" },
-                        { text: "絵", reading: "え", en: "picture / drawing", zh: "畫" },
-                        { text: "最初", reading: "さいしょ", en: "beginning / first", zh: "最初" },
-                        { text: "合格(します)", reading: "ごうかく(します)", en: "pass (exam)", zh: "合格（考試）" }
+                        { text: "私", reading: "わたし", en: "I / me", zh: "我" },
+                        { text: "先生", reading: "せんせい", en: "teacher", zh: "老師" },
+                        { text: "学生", reading: "がくせい", en: "student", zh: "學生" },
+                        { text: "大学生", reading: "だいがくせい", en: "university student", zh: "大學生" },
+                        { text: "留学生", reading: "りゅうがくせい", en: "international student", zh: "留學生" },
+                        { text: "社員/会社員", reading: "しゃいん/かいしゃいん", en: "employee / company employee", zh: "員工／公司職員" },
+                        { text: "銀行員", reading: "ぎんこういん", en: "bank employee", zh: "銀行職員" },
+                        { text: "エンジニア", reading: "えんじにあ", en: "engineer", zh: "工程師" },
+                        { text: "学校", reading: "がっこう", en: "school", zh: "學校" },
+                        { text: "大学", reading: "だいがく", en: "university", zh: "大學" },
+                        { text: "自己紹介", reading: "じこしょうかい", en: "self-introduction", zh: "自我介紹" }
+                    ],
+                    expressions: [
+                        { text: "はじめまして", reading: "はじめまして", en: "Nice to meet you", zh: "初次見面" },
+                        { text: "どうぞよろしくお願いします", reading: "どうぞよろしくおねがいします", en: "Please treat me well / Nice to meet you", zh: "請多關照" },
+                        { text: "来ました", reading: "きました", en: "came", zh: "來了" },
+                        { text: "はい", reading: "はい", en: "yes", zh: "是" },
+                        { text: "いいえ", reading: "いいえ", en: "no", zh: "不" },
+                        { text: "00さん", reading: "00さん", en: "Mr./Ms. 00", zh: "00先生／小姐" }
+                    ]
+                }
+            },
+            {
+                day: 2,
+                categories: {
+                    grammar: ["005「誰 / どなた ですか」", "006「も」", "007「〜月〜日です」"],
+                    nouns: [
+                        { text: "友達", reading: "ともだち", en: "friend", zh: "朋友" },
+                        { text: "誰", reading: "だれ", en: "who", zh: "誰" },
+                        { text: "どなた", reading: "どなた", en: "who (polite)", zh: "哪位（禮貌）" },
+                        { text: "晴れ", reading: "はれ", en: "sunny", zh: "晴天" },
+                        { text: "雨", reading: "あめ", en: "rain", zh: "雨" },
+                        { text: "雪", reading: "ゆき", en: "snow", zh: "雪" },
+                        { text: "曇り", reading: "くもり", en: "cloudy", zh: "陰天" },
+                        { text: "天気", reading: "てんき", en: "weather", zh: "天氣" },
+                        { text: "誕生日", reading: "たんじょうび", en: "birthday", zh: "生日" },
+                        { text: "1月〜12月", reading: "いちがつ〜じゅうにがつ", en: "January to December", zh: "1月〜12月" },
+                        { text: "何月", reading: "なんがつ", en: "what month", zh: "幾月" },
+                        { text: "1日〜31日", reading: "ついたち〜さんじゅういちにち", en: "1st to 31st", zh: "1日〜31日" },
+                        { text: "何日", reading: "なんにち", en: "what day", zh: "幾日" }
+                    ],
+                    expressions: [
+                        { text: "あの人", reading: "あのひと", en: "that person", zh: "那個人" },
+                        { text: "そうですか", reading: "そうですか", en: "I see / Is that so?", zh: "原來如此／是嗎" }
+                    ]
+                }
+            },
+            {
+                day: 3,
+                categories: {
+                    grammar: ["008「お国はどちらですか」", "009「[時間]に[場所]へ来ました」"],
+                    nouns: [
+                        { text: "会社", reading: "かいしゃ", en: "company", zh: "公司" },
+                        { text: "ヤンゴン", reading: "ヤンゴン", en: "Yangon", zh: "仰光" },
+                        { text: "ハノイ", reading: "ハノイ", en: "Hanoi", zh: "河內" },
+                        { text: "ジャカルタ", reading: "ジャカルタ", en: "Jakarta", zh: "雅加達" },
+                        { text: "台北", reading: "たいぺい", en: "Taipei", zh: "台北" },
+                        { text: "高雄", reading: "たかお", en: "Kaohsiung", zh: "高雄" },
+                        { text: "台中", reading: "たいちゅう", en: "Taichung", zh: "台中" },
+                        { text: "東京", reading: "とうきょう", en: "Tokyo", zh: "東京" },
+                        { text: "大阪", reading: "おおさか", en: "Osaka", zh: "大阪" },
+                        { text: "どちら", reading: "どちら", en: "which (polite)", zh: "哪裡（禮貌）" },
+                        { text: "今週", reading: "こんしゅう", en: "this week", zh: "本週" },
+                        { text: "来週", reading: "らいしゅう", en: "next week", zh: "下週" }
+                    ]
+                }
+            },
+            {
+                day: 4,
+                categories: {
+                    grammar: ["010「場所へ行きます/来ます」", "011「移動の確認（か）」"],
+                    nouns: [
+                        { text: "デパート", reading: "デパート", en: "department store", zh: "百貨公司" },
+                        { text: "カフェ", reading: "カフェ", en: "cafe", zh: "咖啡廳" },
+                        { text: "銀行", reading: "ぎんこう", en: "bank", zh: "銀行" },
+                        { text: "コンビニ", reading: "コンビニ", en: "convenience store", zh: "便利商店" },
+                        { text: "本屋", reading: "ほんや", en: "bookstore", zh: "書店" },
+                        { text: "郵便局", reading: "ゆうびんきょく", en: "post office", zh: "郵局" },
+                        { text: "スーパー", reading: "スーパー", en: "supermarket", zh: "超市" },
+                        { text: "公園", reading: "こうえん", en: "park", zh: "公園" },
+                        { text: "図書館", reading: "としょかん", en: "library", zh: "圖書館" },
+                        { text: "美術館", reading: "びじゅつかん", en: "art museum", zh: "美術館" },
+                        { text: "映画館", reading: "えいがかん", en: "movie theater", zh: "電影院" },
+                        { text: "新宿", reading: "しんじゅく", en: "Shinjuku", zh: "新宿" },
+                        { text: "どこ", reading: "どこ", en: "where", zh: "哪裡" },
+                        { text: "今年", reading: "ことし", en: "this year", zh: "今年" },
+                        { text: "来年", reading: "らいねん", en: "next year", zh: "明年" },
+                        { text: "再来年", reading: "さらいねん", en: "year after next", zh: "後年" },
+                        { text: "去年", reading: "きょねん", en: "last year", zh: "去年" },
+                        { text: "一昨年", reading: "おととし", en: "year before last", zh: "前年" },
+                        { text: "毎年", reading: "まいとし", en: "every year", zh: "每年" }
                     ],
                     verbs: [
-                        { text: "描きます", reading: "えがきます", en: "draw", zh: "畫" },
-                        { text: "変わります", reading: "かわります", en: "change", zh: "改變" }
+                        { text: "いきます", reading: "いきます", en: "go", zh: "去" },
+                        { text: "きます", reading: "きます", en: "come", zh: "來" }
                     ]
                 }
             }
@@ -36,71 +145,193 @@ const lessonData = [
     },
     {
         lesson: 2,
-        title: "第2課",
+        title: "買い物",
         days: [
             {
                 day: 1,
                 categories: {
-                    grammar: [
-                        "004：動詞ば形（条件形）",
-                        "005：[い形容詞] ければ",
-                        "006：[名詞 / な形容詞] なら"
-                    ],
+                    grammar: ["012「〜円です」", "013「これ/それ/あれ/どれ」"],
                     nouns: [
-                        { text: "事務所", reading: "じむしょ", en: "office", zh: "辦公室" },
-                        { text: "お手洗い", reading: "おてあらい", en: "restroom / toilet", zh: "洗手間" },
-                        { text: "ケーキ屋", reading: "ケーキや", en: "cake shop", zh: "蛋糕店" },
-                        { text: "秋葉原", reading: "あきはばら", en: "Akihabara", zh: "秋葉原" },
-                        { text: "本棚", reading: "ほんだな", en: "bookshelf", zh: "書架" },
-                        { text: "手帳", reading: "てちょう", en: "planner / notebook", zh: "手帳" },
-                        { text: "バーベキュー", reading: "バーベキュー", en: "barbecue", zh: "烤肉" },
-                        { text: "履歴書", reading: "りれきしょ", en: "resume / CV", zh: "履歷" },
-                        { text: "社長", reading: "しゃちょう", en: "president (company)", zh: "社長" },
-                        { text: "方法", reading: "ほうほう", en: "method / way", zh: "方法" },
-                        { text: "釣り(します)", reading: "つり(します)", en: "fishing", zh: "釣魚" }
-                    ],
-                    verbs: [
-                        { text: "合います", reading: "あいます", en: "fit / match", zh: "合適" },
-                        { text: "片づけます", reading: "かたづけます", en: "tidy up / clean up", zh: "整理" },
-                        { text: "見つけます", reading: "みつけます", en: "find", zh: "找到" }
-                    ],
-                    adjectives: [
-                        { text: "寂しい", reading: "さびしい", en: "lonely", zh: "寂寞" },
-                        { text: "気分がいい", reading: "きぶんがいい", en: "feel good", zh: "感覺良好" },
-                        { text: "気分が悪い", reading: "きぶんがわるい", en: "feel bad / sick", zh: "感覺不舒服" },
-                        { text: "駄目", reading: "だめ", en: "no good / not allowed", zh: "不行" }
+                        { text: "1〜10", reading: "いち〜じゅう", en: "1 to 10", zh: "1〜10" },
+                        { text: "ひゃく(100)", reading: "ひゃく", en: "hundred (100)", zh: "百(100)" },
+                        { text: "せん(1000)", reading: "せん", en: "thousand (1000)", zh: "千(1000)" },
+                        { text: "いちまん(10000)", reading: "いちまん", en: "ten thousand (10000)", zh: "一萬(10000)" },
+                        { text: "〜円", reading: "〜えん", en: "~ yen", zh: "〜日元" },
+                        { text: "お金", reading: "おかね", en: "money", zh: "錢" },
+                        { text: "いくら", reading: "いくら", en: "how much", zh: "多少錢" },
+                        { text: "これ", reading: "これ", en: "this", zh: "這個" },
+                        { text: "それ", reading: "それ", en: "that", zh: "那個" },
+                        { text: "あれ", reading: "あれ", en: "that (over there)", zh: "那個（遠處）" },
+                        { text: "どれ", reading: "どれ", en: "which one", zh: "哪一個" },
+                        { text: "ハンバーガー", reading: "ハンバーガー", en: "hamburger", zh: "漢堡" },
+                        { text: "ポテト", reading: "ポテト", en: "french fries", zh: "薯條" },
+                        { text: "コロッケ", reading: "コロッケ", en: "croquette", zh: "可樂餅" },
+                        { text: "りんご", reading: "りんご", en: "apple", zh: "蘋果" },
+                        { text: "ケーキ", reading: "ケーキ", en: "cake", zh: "蛋糕" },
+                        { text: "パイ", reading: "パイ", en: "pie", zh: "派" },
+                        { text: "コーヒー", reading: "コーヒー", en: "coffee", zh: "咖啡" },
+                        { text: "シャツ", reading: "シャツ", en: "shirt", zh: "襯衫" },
+                        { text: "テレビ", reading: "テレビ", en: "TV", zh: "電視" },
+                        { text: "車", reading: "くるま", en: "car", zh: "車" },
+                        { text: "ボール", reading: "ボール", en: "ball", zh: "球" },
+                        { text: "何", reading: "なに", en: "what", zh: "什麼" },
+                        { text: "店員", reading: "てんいん", en: "store clerk", zh: "店員" }
                     ],
                     expressions: [
-                        { text: "(時間)頃", reading: "(じかん)ごろ", en: "around (time)", zh: "〜左右（時間）" }
+                        { text: "いらっしゃいませ", reading: "いらっしゃいませ", en: "Welcome (to a store)", zh: "歡迎光臨" },
+                        { text: "全部で", reading: "ぜんぶで", en: "in total", zh: "總共" }
                     ]
                 }
             },
             {
                 day: 2,
                 categories: {
-                    grammar: [
-                        "007：[普通形] なら",
-                        "008：[動詞た形] らどうですか（提案）",
-                        "009：[疑問詞] [動詞た形] らいいですか（助言・指示の要請）"
-                    ],
+                    grammar: ["014「〜つです」", "015「〜をください」", "016「と（並列）」", "017「この/その/あの/どの」"],
                     nouns: [
-                        { text: "薬局", reading: "やっきょく", en: "pharmacy / drugstore", zh: "藥局" },
-                        { text: "近く", reading: "ちかく", en: "nearby", zh: "附近" },
-                        { text: "例文", reading: "れいぶん", en: "example sentence", zh: "例句" },
-                        { text: "お好み焼き", reading: "おこのみやき", en: "okonomiyaki", zh: "大阪燒" },
-                        { text: "海鮮丼", reading: "かいせんどん", en: "seafood rice bowl", zh: "海鮮蓋飯" },
-                        { text: "メモ(します)", reading: "メモ(します)", en: "memo / note", zh: "筆記" },
-                        { text: "相談(します)", reading: "そうだん(します)", en: "consultation / discuss", zh: "商量" },
-                        { text: "貯金(します)", reading: "ちょきん(します)", en: "savings", zh: "存款" },
-                        { text: "ダイエット", reading: "ダイエット", en: "diet", zh: "減肥" }
+                        { text: "朝", reading: "あさ", en: "morning", zh: "早上" },
+                        { text: "昼", reading: "ひる", en: "noon / afternoon", zh: "中午／下午" },
+                        { text: "晩", reading: "ばん", en: "evening", zh: "晚上" },
+                        { text: "夜", reading: "よる", en: "night", zh: "夜晚" },
+                        { text: "漢字", reading: "かんじ", en: "kanji", zh: "漢字" },
+                        { text: "平仮名", reading: "ひらがな", en: "hiragana", zh: "平假名" },
+                        { text: "片仮名", reading: "かたかな", en: "katakana", zh: "片假名" },
+                        { text: "名前", reading: "なまえ", en: "name", zh: "名字" },
+                        { text: "今日", reading: "きょう", en: "today", zh: "今天" },
+                        { text: "明日", reading: "あした", en: "tomorrow", zh: "明天" },
+                        { text: "明後日", reading: "あさって", en: "day after tomorrow", zh: "後天" },
+                        { text: "昨日", reading: "きのう", en: "yesterday", zh: "昨天" },
+                        { text: "一昨日", reading: "おととい", en: "day before yesterday", zh: "前天" },
+                        { text: "毎日", reading: "まいにち", en: "every day", zh: "每天" },
+                        { text: "今", reading: "いま", en: "now", zh: "現在" },
+                        { text: "何時", reading: "なんじ", en: "what time", zh: "幾點" },
+                        { text: "何日", reading: "なんにち", en: "what day", zh: "幾日" },
+                        { text: "いつ", reading: "いつ", en: "when", zh: "什麼時候" },
+                        { text: "国", reading: "くに", en: "country", zh: "國家" },
+                        { text: "日本", reading: "にほん", en: "Japan", zh: "日本" },
+                        { text: "台湾", reading: "たいわん", en: "Taiwan", zh: "台灣" },
+                        { text: "韓国", reading: "かんこく", en: "Korea", zh: "韓國" },
+                        { text: "中国", reading: "ちゅうごく", en: "China", zh: "中國" },
+                        { text: "アメリカ", reading: "アメリカ", en: "America", zh: "美國" },
+                        { text: "ベトナム", reading: "ベトナム", en: "Vietnam", zh: "越南" },
+                        { text: "ミャンマー", reading: "ミャンマー", en: "Myanmar", zh: "緬甸" },
+                        { text: "インドネシア", reading: "インドネシア", en: "Indonesia", zh: "印尼" },
+                        { text: "〜語", reading: "〜ご", en: "~ language", zh: "〜語" },
+                        { text: "月曜日〜日曜日", reading: "げつようび〜にちようび", en: "Monday to Sunday", zh: "週一至週日" },
+                        { text: "何曜日", reading: "なんようび", en: "what day of the week", zh: "星期幾" },
+                        { text: "教科書", reading: "きょうかしょ", en: "textbook", zh: "教科書" },
+                        { text: "言葉", reading: "ことば", en: "word / language", zh: "單詞／語言" },
+                        { text: "問題", reading: "もんだい", en: "problem / question", zh: "問題" },
+                        { text: "練習", reading: "れんしゅう", en: "practice", zh: "練習" },
+                        { text: "出席", reading: "しゅっせき", en: "attendance", zh: "出席" },
+                        { text: "テスト", reading: "テスト", en: "test", zh: "考試" },
+                        { text: "休憩", reading: "きゅうけい", en: "break", zh: "休息" },
+                        { text: "授業", reading: "じゅぎょう", en: "class", zh: "上課" },
+                        { text: "宿題", reading: "しゅくだい", en: "homework", zh: "作業" },
+                        { text: "質問", reading: "しつもん", en: "question", zh: "提問" }
+                    ],
+                    expressions: [
+                        { text: "〜でお願いします", reading: "〜でおねがいします", en: "Please give me ~", zh: "請給我〜" },
+                        { text: "それから", reading: "それから", en: "and then", zh: "然後" },
+                        { text: "この", reading: "この", en: "this", zh: "這個" },
+                        { text: "その", reading: "その", en: "that", zh: "那個" },
+                        { text: "あの", reading: "あの", en: "that (over there)", zh: "那個（遠處）" },
+                        { text: "どの", reading: "どの", en: "which", zh: "哪個" }
+                    ]
+                }
+            },
+            {
+                day: 3,
+                categories: {
+                    grammar: ["018「どこ/どちらですか」", "019「あります/います（所在）」", "020「位置（右、後ろなど）」"],
+                    nouns: [
+                        { text: "本", reading: "ほん", en: "book", zh: "書" },
+                        { text: "鞄", reading: "かばん", en: "bag", zh: "包包" },
+                        { text: "傘", reading: "かさ", en: "umbrella", zh: "雨傘" },
+                        { text: "パソコン", reading: "パソコン", en: "computer", zh: "電腦" },
+                        { text: "パン", reading: "パン", en: "bread", zh: "麵包" },
+                        { text: "みかん", reading: "みかん", en: "mandarin orange", zh: "橘子" },
+                        { text: "チョコレート", reading: "チョコレート", en: "chocolate", zh: "巧克力" },
+                        { text: "チーズケーキ", reading: "チーズケーキ", en: "cheesecake", zh: "起司蛋糕" },
+                        { text: "ジュース", reading: "ジュース", en: "juice", zh: "果汁" },
+                        { text: "水", reading: "みず", en: "water", zh: "水" },
+                        { text: "食品", reading: "しょくひん", en: "food", zh: "食品" },
+                        { text: "果物", reading: "くだもの", en: "fruit", zh: "水果" },
+                        { text: "野菜", reading: "やさい", en: "vegetables", zh: "蔬菜" },
+                        { text: "時計", reading: "とけい", en: "watch / clock", zh: "手錶／時鐘" },
+                        { text: "眼鏡", reading: "めがね", en: "glasses", zh: "眼鏡" },
+                        { text: "帽子", reading: "ぼうし", en: "hat", zh: "帽子" },
+                        { text: "靴", reading: "くつ", en: "shoes", zh: "鞋子" },
+                        { text: "物", reading: "もの", en: "thing", zh: "東西" },
+                        { text: "階段", reading: "かいだん", en: "stairs", zh: "樓梯" },
+                        { text: "エレベーター", reading: "エレベーター", en: "elevator", zh: "電梯" },
+                        { text: "トイレ", reading: "トイレ", en: "toilet / restroom", zh: "廁所" },
+                        { text: "駐車場", reading: "ちゅうしゃじょう", en: "parking lot", zh: "停車場" },
+                        { text: "地下", reading: "ちか", en: "basement", zh: "地下" },
+                        { text: "売り場", reading: "うりば", en: "counter / sales area", zh: "賣場" },
+                        { text: "〜売り場", reading: "〜うりば", en: "~ counter", zh: "〜賣場" },
+                        { text: "右", reading: "みぎ", en: "right", zh: "右邊" },
+                        { text: "左", reading: "ひだり", en: "left", zh: "左邊" },
+                        { text: "隣", reading: "となり", en: "next to", zh: "旁邊" },
+                        { text: "前", reading: "まえ", en: "front", zh: "前面" },
+                        { text: "後ろ", reading: "うしろ", en: "back", zh: "後面" },
+                        { text: "上", reading: "うえ", en: "above / on", zh: "上面／上面" },
+                        { text: "下", reading: "した", en: "below / under", zh: "下面／下面" },
+                        { text: "中", reading: "なか", en: "inside", zh: "裡面" },
+                        { text: "外", reading: "そと", en: "outside", zh: "外面" },
+                        { text: "向かい", reading: "むかい", en: "across from", zh: "對面" },
+                        { text: "教室", reading: "きょうしつ", en: "classroom", zh: "教室" },
+                        { text: "部屋", reading: "へや", en: "room", zh: "房間" },
+                        { text: "家", reading: "いえ", en: "house / home", zh: "房子／家" },
+                        { text: "建物", reading: "たてもの", en: "building", zh: "建築物" },
+                        { text: "寺", reading: "てら", en: "temple", zh: "寺廟" }
                     ],
                     verbs: [
-                        { text: "やります", reading: "やります", en: "do / work on", zh: "做" },
-                        { text: "上げます", reading: "あげます", en: "raise / increase", zh: "提高" },
-                        { text: "下げます", reading: "さげます", en: "lower / decrease", zh: "降低" },
-                        { text: "痩せます", reading: "やせます", en: "lose weight", zh: "減肥" },
-                        { text: "太ります", reading: "ふとります", en: "gain weight", zh: "變胖" },
-                        { text: "違います", reading: "ちがいます", en: "be different / be wrong", zh: "不同／錯誤" }
+                        { text: "あります", reading: "あります", en: "there is (inanimate)", zh: "有（無生物）" },
+                        { text: "います", reading: "います", en: "there is (animate)", zh: "有（生物）" }
+                    ],
+                    counters: [
+                        { text: "〜かい / 〜がい（階）", reading: "〜かい / 〜がい（かい）", en: "~ floors", zh: "〜層" },
+                        { text: "なんがい", reading: "なんがい", en: "how many floors", zh: "幾層" }
+                    ],
+                    expressions: [
+                        { text: "分かりました", reading: "わかりました", en: "I understand", zh: "我明白了" }
+                    ]
+                }
+            },
+            {
+                day: 4,
+                categories: {
+                    grammar: ["021「い形容詞の現在形」", "022「い形容詞＋名詞」", "023「い形容詞＋の（代名詞）」"],
+                    nouns: [
+                        { text: "春", reading: "はる", en: "spring", zh: "春天" },
+                        { text: "夏", reading: "なつ", en: "summer", zh: "夏天" },
+                        { text: "秋", reading: "あき", en: "autumn", zh: "秋天" },
+                        { text: "冬", reading: "ふゆ", en: "winter", zh: "冬天" },
+                        { text: "季節", reading: "きせつ", en: "season", zh: "季節" },
+                        { text: "赤", reading: "あか", en: "red", zh: "紅色" },
+                        { text: "青", reading: "あお", en: "blue", zh: "藍色" },
+                        { text: "白", reading: "しろ", en: "white", zh: "白色" },
+                        { text: "黒", reading: "くろ", en: "black", zh: "黑色" }
+                    ],
+                    iAdjectives: [
+                        { text: "おもしろい", reading: "おもしろい", en: "interesting", zh: "有趣" },
+                        { text: "つまらない", reading: "つまらない", en: "boring", zh: "無聊" },
+                        { text: "おもい", reading: "おもい", en: "heavy", zh: "重" },
+                        { text: "かるい", reading: "かるい", en: "light", zh: "輕" },
+                        { text: "たかい", reading: "たかい", en: "expensive", zh: "貴" },
+                        { text: "やすい", reading: "やすい", en: "cheap", zh: "便宜" },
+                        { text: "おおきい", reading: "おおきい", en: "big", zh: "大" },
+                        { text: "ちいさい", reading: "ちいさい", en: "small", zh: "小" },
+                        { text: "いい", reading: "いい", en: "good", zh: "好" },
+                        { text: "わるい", reading: "わるい", en: "bad", zh: "壞" }
+                    ],
+                    expressions: [
+                        { text: "見せてください", reading: "みせてください", en: "Please show me", zh: "請給我看" },
+                        { text: "どうぞ", reading: "どうぞ", en: "Here you go / Please", zh: "請／給你" },
+                        { text: "どうですか", reading: "どうですか", en: "How is it?", zh: "怎麼樣？" },
+                        { text: "ちょうどいいです", reading: "ちょうどいいです", en: "It's just right", zh: "剛好" },
+                        { text: "これをください", reading: "これをください", en: "I'll take this", zh: "我要這個" },
+                        { text: "少し", reading: "すこし", en: "a little", zh: "一點點" }
                     ]
                 }
             }
@@ -108,108 +339,94 @@ const lessonData = [
     },
     {
         lesson: 3,
-        title: "第3課",
+        title: "でかける",
         days: [
             {
                 day: 1,
                 categories: {
-                    grammar: ["010：[普通形] とき"],
+                    grammar: ["024「[手段]で行きます」", "025「今、何時ですか」", "026「[人]と」"],
                     nouns: [
-                        { text: "交番", reading: "こうばん", en: "police box", zh: "派出所" },
-                        { text: "信号", reading: "しんごう", en: "traffic light / signal", zh: "紅綠燈" },
-                        { text: "イギリス", reading: "イギリス", en: "UK / Britain", zh: "英國" },
-                        { text: "デザイン", reading: "デザイン", en: "design", zh: "設計" },
-                        { text: "邪魔(します)", reading: "じゃま(します)", en: "disturbance / bother", zh: "打擾" }
+                        { text: "バイク", reading: "バイク", en: "motorcycle", zh: "機車" },
+                        { text: "バス", reading: "バス", en: "bus", zh: "公車" },
+                        { text: "地下鉄", reading: "ちかてつ", en: "subway", zh: "地鐵" },
+                        { text: "電車", reading: "でんしゃ", en: "train", zh: "電車" },
+                        { text: "自転車", reading: "じてんしゃ", en: "bicycle", zh: "自行車" },
+                        { text: "乗り物", reading: "のりもの", en: "vehicle", zh: "交通工具" },
+                        { text: "普通", reading: "ふつう", en: "local train", zh: "普通車" },
+                        { text: "急行", reading: "きゅうこう", en: "express train", zh: "急行列車" },
+                        { text: "特急", reading: "とっきゅう", en: "limited express", zh: "特急列車" },
+                        { text: "新幹線", reading: "しんかんせん", en: "Shinkansen", zh: "新幹線" }
                     ],
-                    verbs: [
-                        { text: "困ります", reading: "こまります", en: "be in trouble / be worried", zh: "困擾" },
-                        { text: "驚きます", reading: "おどろきます", en: "be surprised", zh: "驚訝" },
-                        { text: "選びます", reading: "えらびます", en: "choose / select", zh: "選擇" },
-                        { text: "間違えます", reading: "まちがえます", en: "make a mistake", zh: "犯錯" },
-                        { text: "通います", reading: "かよいます", en: "commute / go regularly", zh: "通勤" },
-                        { text: "落とします", reading: "おとします", en: "drop", zh: "掉落" },
-                        { text: "(事故に)あいます", reading: "(じこに)あいます", en: "have (an accident)", zh: "遇到（事故）" }
-                    ],
-                    adjectives: [
-                        { text: "怖い", reading: "こわい", en: "scary", zh: "可怕" },
-                        { text: "恥ずかしい", reading: "はずかしい", en: "embarrassing / shy", zh: "害羞" },
-                        { text: "必要", reading: "ひつよう", en: "necessary", zh: "必要" },
-                        { text: "邪魔", reading: "じゃま", en: "in the way", zh: "妨礙" }
+                    counters: [
+                        { text: "〜じ", reading: "〜じ", en: "~ o'clock", zh: "〜點" },
+                        { text: "〜ふん", reading: "〜ふん", en: "~ minutes", zh: "〜分" },
+                        { text: "〜ぱん", reading: "〜ぱん", en: "~ minutes (half)", zh: "〜半（半點）" },
+                        { text: "なんじ", reading: "なんじ", en: "what time", zh: "幾點" },
+                        { text: "なんぷん", reading: "なんぷん", en: "how many minutes", zh: "幾分" }
                     ],
                     expressions: [
-                        { text: "さっき", reading: "さっき", en: "a little while ago", zh: "剛才" },
-                        { text: "え？", reading: "え？", en: "huh?", zh: "啊？" },
-                        { text: "あれ？", reading: "あれ？", en: "hmm?", zh: "咦？" }
+                        { text: "歩いて", reading: "あるいて", en: "on foot / walking", zh: "走路" },
+                        { text: "一人で", reading: "ひとりで", en: "alone", zh: "一個人" },
+                        { text: "いいですね", reading: "いいですね", en: "That's nice", zh: "真好啊" }
                     ]
                 }
             },
             {
                 day: 2,
                 categories: {
-                    grammar: [
-                        "011：[動詞て形] しまいます（完了）",
-                        "012：[動詞た形] ことがあります（経験）"
-                    ],
+                    grammar: ["027「[場所]に[名詞]がいます/あります」", "028「の（詳細）」", "029「[時間]に」"],
                     nouns: [
-                        { text: "馬", reading: "うま", en: "horse", zh: "馬" },
-                        { text: "冷蔵庫", reading: "れいぞうこ", en: "refrigerator", zh: "冰箱" },
-                        { text: "テーブル", reading: "テーブル", en: "table", zh: "桌子" },
-                        { text: "全員", reading: "ぜんいん", en: "everyone / all members", zh: "全員" },
-                        { text: "嘘", reading: "うそ", en: "lie", zh: "謊言" },
-                        { text: "入院(します)", reading: "にゅういん(します)", en: "hospitalization", zh: "住院" },
-                        { text: "退院(します)", reading: "たいいん(します)", en: "discharge from hospital", zh: "出院" },
-                        { text: "休憩(します)", reading: "きゅうけい(します)", en: "break / rest", zh: "休息" }
+                        { text: "男の人", reading: "おとこのひと", en: "man", zh: "男人" },
+                        { text: "女の人", reading: "おんなのひと", en: "woman", zh: "女人" },
+                        { text: "子供", reading: "こども", en: "child", zh: "小孩" },
+                        { text: "犬", reading: "いぬ", en: "dog", zh: "狗" },
+                        { text: "猫", reading: "ねこ", en: "cat", zh: "貓" },
+                        { text: "机", reading: "つくえ", en: "desk", zh: "桌子" },
+                        { text: "椅子", reading: "いす", en: "chair", zh: "椅子" },
+                        { text: "ベッド", reading: "ベッド", en: "bed", zh: "床" },
+                        { text: "窓", reading: "まど", en: "window", zh: "窗戶" },
+                        { text: "ドア", reading: "ドア", en: "door", zh: "門" }
                     ],
                     verbs: [
-                        { text: "やみます", reading: "やみます", en: "stop (raining etc.)", zh: "停止（雨等）" },
-                        { text: "拭きます", reading: "ふきます", en: "wipe", zh: "擦" },
-                        { text: "(休みを)とります", reading: "(やすみを)とります", en: "take (a day off)", zh: "請（假）" },
-                        { text: "(嘘を)つきます", reading: "(うそを)つきます", en: "tell (a lie)", zh: "說（謊）" }
+                        { text: "おきます", reading: "おきます", en: "wake up / get up", zh: "起床" },
+                        { text: "ねます", reading: "ねます", en: "go to sleep", zh: "睡覺" }
                     ],
-                    adjectives: [
-                        { text: "珍しい", reading: "めずらしい", en: "rare / unusual", zh: "稀有" },
-                        { text: "ひどい", reading: "ひどい", en: "terrible / severe", zh: "嚴重" }
-                    ],
-                    expressions: [
-                        { text: "だけ", reading: "だけ", en: "only", zh: "只有" },
-                        { text: "お先にどうぞ", reading: "おさきにどうぞ", en: "After you / Go ahead", zh: "請先" }
+                    counters: [
+                        { text: "〜にん（人）", reading: "〜にん（にん）", en: "~ people", zh: "〜人" },
+                        { text: "〜ひき（匹）", reading: "〜ひき（ひき）", en: "~ animals (small)", zh: "〜隻（小動物）" },
+                        { text: "なんにん", reading: "なんにん", en: "how many people", zh: "幾人" },
+                        { text: "なんびき", reading: "なんびき", en: "how many animals", zh: "幾隻" }
                     ]
                 }
             },
             {
                 day: 3,
                 categories: {
-                    grammar: [
-                        "013：[動詞ます形] ながら",
-                        "014：[動詞て形] しまいます（遺憾・後悔）",
-                        "015：[動詞て形] しまって、すみません"
-                    ],
+                    grammar: ["030「〜から〜まで」", "031「[費用・時間]かかります」"],
                     nouns: [
-                        { text: "文法", reading: "ぶんぽう", en: "grammar", zh: "文法" },
-                        { text: "単語", reading: "たんご", en: "vocabulary / word", zh: "單詞" },
-                        { text: "店長", reading: "てんちょう", en: " store manager", zh: "店長" },
-                        { text: "鍵", reading: "かぎ", en: "key", zh: "鑰匙" },
-                        { text: "ボタン", reading: "ボタン", en: "button", zh: "按鈕" },
-                        { text: "花瓶", reading: "かびん", en: "vase", zh: "花瓶" },
-                        { text: "マウス", reading: "マウス", en: "mouse", zh: "滑鼠" },
-                        { text: "キーボード", reading: "キーボード", en: "keyboard", zh: "鍵盤" },
-                        { text: "USB", reading: "USB", en: "USB", zh: "USB" },
-                        { text: "けんか(します)", reading: "けんか(します)", en: "quarrel / fight", zh: "吵架" },
-                        { text: "けが(します)", reading: "けが(します)", en: "injury", zh: "受傷" }
+                        { text: "タクシー", reading: "タクシー", en: "taxi", zh: "計程車" },
+                        { text: "船", reading: "ふね", en: "ship / boat", zh: "船" },
+                        { text: "飛行機", reading: "ひこうき", en: "airplane", zh: "飛機" },
+                        { text: "駅", reading: "えき", en: "station", zh: "車站" },
+                        { text: "空港", reading: "くうこう", en: "airport", zh: "機場" },
+                        { text: "博物館", reading: "はくぶつかん", en: "museum", zh: "博物館" },
+                        { text: "神社", reading: "じんじゃ", en: "shrine", zh: "神社" },
+                        { text: "京都", reading: "きょうと", en: "Kyoto", zh: "京都" },
+                        { text: "旅行", reading: "りょこう", en: "travel", zh: "旅行" }
                     ],
                     verbs: [
-                        { text: "壊れます", reading: "こわれます", en: "break (intransitive)", zh: "壞掉" },
-                        { text: "壊します", reading: "こわします", en: "break (transitive)", zh: "弄壞" },
-                        { text: "割ります", reading: "わります", en: "break / smash", zh: "打破" },
-                        { text: "汚れます", reading: "よごれます", en: "get dirty", zh: "弄髒" },
-                        { text: "外れます", reading: "はずれます", en: "come off / be off", zh: "脫落" },
-                        { text: "別れます", reading: "わかれます", en: "separate / break up", zh: "分開／分手" },
-                        { text: "騒ぎます", reading: "さわぎます", en: "make noise / riot", zh: "吵鬧" },
-                        { text: "笑います", reading: "わらいます", en: "laugh", zh: "笑" },
-                        { text: "泣きます", reading: "なきます", en: "cry", zh: "哭" }
+                        { text: "のります", reading: "のります", en: "get on (vehicle)", zh: "搭乘（交通工具）" },
+                        { text: "おります", reading: "おります", en: "get off (vehicle)", zh: "下車" },
+                        { text: "かかります", reading: "かかります", en: "take (time/money)", zh: "花費（時間／金錢）" },
+                        { text: "あるきます", reading: "あるきます", en: "walk", zh: "走路" },
+                        { text: "はしります", reading: "はしります", en: "run", zh: "跑步" }
+                    ],
+                    counters: [
+                        { text: "〜じかん（時間）", reading: "〜じかん（じかん）", en: "~ hours", zh: "〜小時" },
+                        { text: "なんじかん", reading: "なんじかん", en: "how many hours", zh: "幾小時" }
                     ],
                     expressions: [
-                        { text: "気にしないでください", reading: "きにしないでください", en: "Please don't worry about it", zh: "請不要在意" }
+                        { text: "どれぐらい / どのぐらい", reading: "どれぐらい / どのぐらい", en: "how much / how long", zh: "多少／多久" }
                     ]
                 }
             }
@@ -217,89 +434,63 @@ const lessonData = [
     },
     {
         lesson: 4,
-        title: "第4課",
+        title: "生活",
         days: [
             {
                 day: 1,
                 categories: {
-                    grammar: ["016〜020：尊敬語（お〜になります、お〜ください等）"],
+                    grammar: ["032「〜を[動詞]」", "033「時間から時間まで」"],
                     nouns: [
-                        { text: "息子", reading: "むすこ", en: "son", zh: "兒子" },
-                        { text: "娘", reading: "むすめ", en: "daughter", zh: "女兒" },
-                        { text: "人数", reading: "にんずう", en: "number of people", zh: "人數" },
-                        { text: "メニュー", reading: "メニュー", en: "menu", zh: "菜單" },
-                        { text: "出発(します)", reading: "しゅっぱつ(します)", en: "departure", zh: "出發" },
-                        { text: "到着(します)", reading: "とうちゃく(します)", en: "arrival", zh: "到達" },
-                        { text: "利用(します)", reading: "りよう(します)", en: "use / utilization", zh: "利用" },
-                        { text: "注意(します)", reading: "ちゅうい(します)", en: "caution / attention", zh: "注意" },
-                        { text: "遠慮(します)", reading: "えんりょ(します)", en: "refraining from", zh: "客氣" }
+                        { text: "映画", reading: "えいが", en: "movie", zh: "電影" },
+                        { text: "手紙", reading: "てがみ", en: "letter", zh: "信" },
+                        { text: "写真", reading: "しゃしん", en: "photo", zh: "照片" },
+                        { text: "雑誌", reading: "ざっし", en: "magazine", zh: "雜誌" },
+                        { text: "新聞", reading: "しんぶん", en: "newspaper", zh: "報紙" },
+                        { text: "朝ご飯", reading: "あさごはん", en: "breakfast", zh: "早餐" },
+                        { text: "昼ご飯", reading: "ひるごはん", en: "lunch", zh: "午餐" },
+                        { text: "晩ご飯", reading: "ばんごはん", en: "dinner", zh: "晚餐" },
+                        { text: "ラーメン", reading: "ラーメン", en: "ramen", zh: "拉麵" },
+                        { text: "おにぎり", reading: "おにぎり", en: "rice ball", zh: "飯糰" },
+                        { text: "小籠包", reading: "しょうろんぽう", en: "xiaolongbao", zh: "小籠包" }
                     ],
-                    counters: [
-                        { text: "人の数え方（一名〜十名、何名）", reading: "ひとのかぞえかた（いちめい〜じゅうめい、なんめい）", en: "Counting people (1-10 people, how many people)", zh: "人的數法（一名〜十名、幾名）" }
+                    verbs: [
+                        { text: "たべます", reading: "たべます", en: "eat", zh: "吃" },
+                        { text: "のみます", reading: "のみます", en: "drink", zh: "喝" },
+                        { text: "かきます", reading: "かきます", en: "write", zh: "寫" },
+                        { text: "よみます", reading: "よみます", en: "read", zh: "讀" },
+                        { text: "みます", reading: "みます", en: "watch / see", zh: "看／觀看" },
+                        { text: "とります", reading: "とります", en: "take (photo)", zh: "拍（照片）" },
+                        { text: "かいます", reading: "かいます", en: "buy", zh: "買" },
+                        { text: "やすみます", reading: "やすみます", en: "rest / take a break", zh: "休息" }
                     ]
                 }
             },
             {
                 day: 2,
                 categories: {
-                    grammar: ["021：尊敬語（特別な形：いらっしゃいます、召し上がります等）"],
+                    grammar: ["034「何をしますか」", "035「誰が[動詞]か」"],
                     nouns: [
-                        { text: "部長", reading: "ぶちょう", en: "department manager", zh: "部長" },
-                        { text: "朝食", reading: "ちょうしょく", en: "breakfast", zh: "早餐" },
-                        { text: "レポート", reading: "レポート", en: "report", zh: "報告" },
-                        { text: "タイプ", reading: "タイプ", en: "type", zh: "類型" },
-                        { text: "シングル", reading: "シングル", en: "single (room)", zh: "單人房" },
-                        { text: "ダブル", reading: "ダブル", en: "double (room)", zh: "雙人房" },
-                        { text: "フロント", reading: "フロント", en: "front desk", zh: "櫃檯" },
-                        { text: "〜泊", reading: "〜はく", en: "~ nights stay", zh: "〜晚" },
-                        { text: "チェックイン(します)", reading: "チェックイン(します)", en: "check in", zh: "入住" }
+                        { text: "母/お母さん", reading: "はは/おかあさん", en: "mother", zh: "母親／媽媽" },
+                        { text: "父/お父さん", reading: "ちち/おとうさん", en: "father", zh: "父親／爸爸" },
+                        { text: "両親", reading: "りょうしん", en: "parents", zh: "雙親" },
+                        { text: "洋服", reading: "ようふく", en: "Western clothes", zh: "西裝" },
+                        { text: "今朝", reading: "けさ", en: "this morning", zh: "今天早上" },
+                        { text: "今晩", reading: "こんばん", en: "tonight", zh: "今晚" },
+                        { text: "毎朝", reading: "まいあさ", en: "every morning", zh: "每天早上" },
+                        { text: "毎晩", reading: "まいばん", en: "every night", zh: "每天晚上" },
+                        { text: "野球", reading: "やきゅう", en: "baseball", zh: "棒球" },
+                        { text: "サッカー", reading: "サッカー", en: "soccer", zh: "足球" },
+                        { text: "テニス", reading: "テニス", en: "tennis", zh: "網球" },
+                        { text: "スポーツ", reading: "スポーツ", en: "sports", zh: "運動" },
+                        { text: "運転", reading: "うんてん", en: "driving", zh: "駕駛" },
+                        { text: "宿題", reading: "しゅくだい", en: "homework", zh: "作業" },
+                        { text: "勉強", reading: "べんきょう", en: "study", zh: "學習" },
+                        { text: "仕事", reading: "しごと", en: "work", zh: "工作" },
+                        { text: "買い物", reading: "かいもの", en: "shopping", zh: "購物" },
+                        { text: "電話", reading: "でんわ", en: "phone call", zh: "電話" }
                     ],
-                    expressions: [
-                        { text: "〜付き", reading: "〜つき", en: "with / including", zh: "附帶" },
-                        { text: "ご存じ", reading: "ごぞんじ", en: "knowing (honorific)", zh: "知道（敬語）" },
-                        { text: "かしこまりました", reading: "かしこまりました", en: "Certainly / Understood", zh: "明白了" },
-                        { text: "でいらっしゃいます", reading: "でいらっしゃいます", en: "is (honorific)", zh: "是（敬語）" }
-                    ]
-                }
-            },
-            {
-                day: 3,
-                categories: {
-                    grammar: [
-                        "022〜023：謙譲語（お/ご〜します）",
-                        "024：こちら / そちら / あちら / どちら（丁寧な指示）"
-                    ],
-                    nouns: [
-                        { text: "電話番号", reading: "でんわばんごう", en: "phone number", zh: "電話號碼" },
-                        { text: "番号", reading: "ばんごう", en: "number", zh: "號碼" },
-                        { text: "伝言", reading: "でんごん", en: "message", zh: "留言" },
-                        { text: "ロビー", reading: "ロビー", en: "lobby", zh: "大廳" },
-                        { text: "エスカレーター", reading: "エスカレーター", en: "escalator", zh: "電扶梯" },
-                        { text: "カタログ", reading: "カタログ", en: "catalog", zh: "目錄" },
-                        { text: "パンフレット", reading: "パンフレット", en: "pamphlet", zh: "小冊子" },
-                        { text: "チラシ", reading: "チラシ", en: "flyer", zh: "傳單" },
-                        { text: "少々", reading: "しょうしょう", en: "a little / please", zh: "少許" },
-                        { text: "チェックアウト(します)", reading: "チェックアウト(します)", en: "check out", zh: "退房" }
-                    ],
-                    adjectives: [
-                        { text: "様々", reading: "さまざま", en: "various", zh: "各種" }
-                    ]
-                }
-            },
-            {
-                day: 4,
-                categories: {
-                    grammar: ["025：謙譲語（特別な形：参ります、いただきます等）"],
-                    nouns: [
-                        { text: "旅行会社", reading: "りょこうがいしゃ", en: "travel agency", zh: "旅行社" },
-                        { text: "交流会", reading: "こうりゅうかい", en: "exchange meeting / networking event", zh: "交流會" },
-                        { text: "件", reading: "けん", en: "matter / case", zh: "事情" },
-                        { text: "右手", reading: "みぎて", en: "right hand", zh: "右手" }
-                    ],
-                    expressions: [
-                        { text: "もちろん", reading: "もちろん", en: "of course", zh: "當然" },
-                        { text: "こちらこそ", reading: "こちらこそ", en: "the pleasure is mine / likewise", zh: "彼此彼此" },
-                        { text: "でございます", reading: "でございます", en: "is (polite)", zh: "是（禮貌）" }
+                    verbs: [
+                        { text: "します", reading: "します", en: "do", zh: "做" }
                     ]
                 }
             }
@@ -307,80 +498,111 @@ const lessonData = [
     },
     {
         lesson: 5,
-        title: "第5課",
+        title: "食事をする",
         days: [
             {
                 day: 1,
                 categories: {
-                    grammar: [
-                        "026：[辞書形 / ない形] と",
-                        "027〜029：用途・費用・評価（〜に使います、〜に便利です等）"
-                    ],
+                    grammar: ["036「〜ませんか / 〜ましょう」", "037「[ます形]に行きます」", "038「なに/どこ/だれ/いつ か」"],
                     nouns: [
-                        { text: "氷", reading: "こおり", en: "ice", zh: "冰" },
-                        { text: "速達", reading: "そくたつ", en: "express delivery", zh: "快遞" },
-                        { text: "画面", reading: "がめん", en: "screen", zh: "畫面" },
-                        { text: "アプリ", reading: "アプリ", en: "app / application", zh: "應用程式" },
-                        { text: "スイッチ", reading: "スイッチ", en: "switch", zh: "開關" },
-                        { text: "レバー", reading: "レバー", en: "lever", zh: "槓桿" },
-                        { text: "包丁", reading: "ほうちょう", en: "kitchen knife", zh: "菜刀" },
-                        { text: "フライパン", reading: "フライパン", en: "frying pan", zh: "平底鍋" },
-                        { text: "泡だて器", reading: "あわだてき", en: "whisk", zh: "打蛋器" },
-                        { text: "ジューサー", reading: "ジューサー", en: "juicer", zh: "榨汁機" },
-                        { text: "ドリンク", reading: "ドリンク", en: "drink", zh: "飲料" }
+                        { text: "お茶", reading: "おちゃ", en: "tea", zh: "茶" },
+                        { text: "サンドイッチ", reading: "サンドイッチ", en: "sandwich", zh: "三明治" },
+                        { text: "中華料理", reading: "ちゅうかりょうり", en: "Chinese cuisine", zh: "中華料理" },
+                        { text: "カラオケ", reading: "カラオケ", en: "karaoke", zh: "卡拉OK" },
+                        { text: "居酒屋", reading: "いざかや", en: "izakaya (Japanese pub)", zh: "居酒屋" },
+                        { text: "店", reading: "みせ", en: "shop / store", zh: "店" },
+                        { text: "桜", reading: "さくら", en: "cherry blossom", zh: "櫻花" },
+                        { text: "昨夜", reading: "ゆうべ", en: "last night", zh: "昨晚" },
+                        { text: "今月", reading: "こんげつ", en: "this month", zh: "本月" },
+                        { text: "来月", reading: "らいげつ", en: "next month", zh: "下月" },
+                        { text: "再来月", reading: "さらいげつ", en: "month after next", zh: "後月" },
+                        { text: "先月", reading: "せんげつ", en: "last month", zh: "上月" },
+                        { text: "先々月", reading: "せんせんげつ", en: "month before last", zh: "前月" },
+                        { text: "毎月", reading: "まいつき", en: "every month", zh: "每月" },
+                        { text: "花見", reading: "はなみ", en: "cherry blossom viewing", zh: "賞花" },
+                        { text: "食事", reading: "しょくじ", en: "meal", zh: "用餐" }
+                    ],
+                    verbs: [
+                        { text: "あそびます", reading: "あそびます", en: "play / hang out", zh: "玩／聚會" },
+                        { text: "あいます", reading: "あいます", en: "meet", zh: "見面" }
                     ],
                     expressions: [
-                        { text: "まず", reading: "まず", en: "first", zh: "首先" },
-                        { text: "次に", reading: "つぎに", en: "next", zh: "接下來" },
-                        { text: "最後に", reading: "さいごに", en: "finally / last", zh: "最後" }
+                        { text: "お腹が空きます", reading: "おなかがすきます", en: "get hungry", zh: "肚子餓" },
+                        { text: "喉が渇きます", reading: "のどがかわきます", en: "get thirsty", zh: "口渴" },
+                        { text: "一緒に", reading: "いっしょに", en: "together", zh: "一起" }
                     ]
                 }
             },
             {
                 day: 2,
                 categories: {
-                    grammar: [
-                        "030：[動詞ます形] やすいです",
-                        "031：[動詞ます形] にくいです",
-                        "032：[動詞辞書形] と [名詞] があります（確定条件による存在）"
-                    ],
+                    grammar: ["039「〜にします（決定）」", "040「[場所]で[動詞]」"],
                     nouns: [
-                        { text: "交差点", reading: "こうさてん", en: "intersection", zh: "十字路口" },
-                        { text: "角", reading: "かど", en: "corner", zh: "轉角" },
-                        { text: "地図", reading: "ちず", en: "map", zh: "地圖" },
-                        { text: "工場", reading: "こうじょう", en: "factory", zh: "工廠" },
-                        { text: "文房具", reading: "ぶんぼうぐ", en: "stationery", zh: "文具" },
-                        { text: "カッター", reading: "カッター", en: "cutter / utility knife", zh: "美工刀" },
-                        { text: "ホッチキス", reading: "ホッチキス", en: "stapler", zh: "訂書機" },
-                        { text: "定規", reading: "じょうぎ", en: "ruler", zh: "尺" },
-                        { text: "紅葉", reading: "もみじ", en: "autumn leaves / maple", zh: "紅葉" },
-                        { text: "箱根", reading: "はこね", en: "Hakone", zh: "箱根" },
-                        { text: "タブレット", reading: "タブレット", en: "tablet", zh: "平板電腦" },
-                        { text: "発音(します)", reading: "はつおん(します)", en: "pronunciation", zh: "發音" }
+                        { text: "飲み物", reading: "のみもの", en: "drink", zh: "飲料" },
+                        { text: "紅茶", reading: "こうちゃ", en: "black tea", zh: "紅茶" },
+                        { text: "食べ物", reading: "たべもの", en: "food", zh: "食物" },
+                        { text: "チャーハン", reading: "チャーハン", en: "fried rice", zh: "炒飯" },
+                        { text: "天ぷら", reading: "てんぷら", en: "tempura", zh: "天婦羅" },
+                        { text: "納豆", reading: "なっとう", en: "natto (fermented soybeans)", zh: "納豆" },
+                        { text: "肉", reading: "にく", en: "meat", zh: "肉" },
+                        { text: "牛肉", reading: "ぎゅうにく", en: "beef", zh: "牛肉" },
+                        { text: "豚肉", reading: "ぶたにく", en: "pork", zh: "豬肉" },
+                        { text: "鶏肉", reading: "とりにく", en: "chicken", zh: "雞肉" },
+                        { text: "魚", reading: "さかな", en: "fish", zh: "魚" },
+                        { text: "たばこ", reading: "たばこ", en: "cigarette", zh: "香菸" },
+                        { text: "荷物", reading: "にもつ", en: "luggage / baggage", zh: "行李" },
+                        { text: "レストラン", reading: "レストラン", en: "restaurant", zh: "餐廳" },
+                        { text: "会議", reading: "かいぎ", en: "meeting", zh: "會議" },
+                        { text: "コピー", reading: "コピー", en: "copy", zh: "影印" },
+                        { text: "待ち合わせ", reading: "まちあわせ", en: "meeting place / appointment", zh: "約會地點／約定" },
+                        { text: "デート", reading: "デート", en: "date", zh: "約會" },
+                        { text: "田舎", reading: "いなか", en: "countryside", zh: "鄉下" },
+                        { text: "都会", reading: "とかい", en: "city", zh: "都市" },
+                        { text: "浅草", reading: "あさくさ", en: "Asakusa", zh: "淺草" },
+                        { text: "雷門", reading: "かみなりもん", en: "Kaminarimon (Thunder Gate)", zh: "雷門" },
+                        { text: "パーティー", reading: "パーティー", en: "party", zh: "派對" },
+                        { text: "試験", reading: "しけん", en: "exam", zh: "考試" },
+                        { text: "約束", reading: "やくそく", en: "promise", zh: "約定" }
+                    ],
+                    verbs: [
+                        { text: "およぎます", reading: "およぎます", en: "swim", zh: "游泳" },
+                        { text: "すいます", reading: "すいます", en: "smoke", zh: "抽菸" },
+                        { text: "おくります", reading: "おくります", en: "send / give", zh: "送／給" },
+                        { text: "まちます", reading: "まちます", en: "wait", zh: "等待" }
+                    ],
+                    expressions: [
+                        { text: "時々", reading: "ときどき", en: "sometimes", zh: "有時候" }
                     ]
                 }
             },
             {
                 day: 3,
                 categories: {
-                    grammar: [
-                        "033：[名詞] ができます",
-                        "034：[動詞辞書形] ことができます",
-                        "035：[名詞] や [名詞]"
-                    ],
+                    grammar: ["041「〜がほしいです」", "042「[ます形]たいです」", "043「でも」"],
                     nouns: [
-                        { text: "ゴルフ", reading: "ゴルフ", en: "golf", zh: "高爾夫" },
-                        { text: "スキー", reading: "スキー", en: "skiing", zh: "滑雪" },
-                        { text: "クラシック", reading: "クラシック", en: "classic", zh: "古典" },
-                        { text: "ジャズ", reading: "ジャズ", en: "jazz", zh: "爵士樂" },
-                        { text: "歌舞伎", reading: "かぶき", en: "Kabuki", zh: "歌舞伎" },
-                        { text: "給料", reading: "きゅうりょう", en: "salary", zh: "薪資" },
-                        { text: "お風呂", reading: "おふろ", en: "bath", zh: "洗澡" },
-                        { text: "連休", reading: "れんきゅう", en: "consecutive holidays", zh: "連休" },
-                        { text: "本当", reading: "ほんとう", en: "true / really", zh: "真的" }
+                        { text: "スープ", reading: "スープ", en: "soup", zh: "湯" },
+                        { text: "カレー", reading: "カレー", en: "curry", zh: "咖哩" },
+                        { text: "餃子", reading: "ぎょうざ", en: "dumplings", zh: "餃子" },
+                        { text: "苺", reading: "いちご", en: "strawberry", zh: "草莓" },
+                        { text: "レモン", reading: "レモン", en: "lemon", zh: "檸檬" },
+                        { text: "味", reading: "あじ", en: "taste / flavor", zh: "味道" },
+                        { text: "カメラ", reading: "カメラ", en: "camera", zh: "相機" },
+                        { text: "スマートフォン(スマホ)", reading: "スマートフォン(スマホ)", en: "smartphone", zh: "智慧型手機" },
+                        { text: "休み", reading: "やすみ", en: "day off / break", zh: "休假／休息" }
                     ],
-                    counters: [
-                        { text: "年齢の数え方（一歳〜十歳、二十歳、何歳）", reading: "ねんれいのかぞえかた（いっさい〜じゅっさい、はたち、なんさい）", en: "Counting age (1-10 years old, 20 years old, how old)", zh: "年齡數法（一歲〜十歲、二十歲、幾歲）" }
+                    iAdjectives: [
+                        { text: "おいしい", reading: "おいしい", en: "delicious", zh: "好吃" },
+                        { text: "からい", reading: "からい", en: "spicy / hot", zh: "辣" },
+                        { text: "あまい", reading: "あまい", en: "sweet", zh: "甜" },
+                        { text: "すっぱい", reading: "すっぱい", en: "sour", zh: "酸" },
+                        { text: "にがい", reading: "にがい", en: "bitter", zh: "苦" },
+                        { text: "こい", reading: "こい", en: "strong (flavor)", zh: "濃" },
+                        { text: "うすい", reading: "うすい", en: "weak / light (flavor)", zh: "淡" },
+                        { text: "ほしい", reading: "ほしい", en: "want", zh: "想要" }
+                    ],
+                    expressions: [
+                        { text: "お待たせいたしました", reading: "おまたせいたしました", en: "Sorry to have kept you waiting", zh: "讓您久等了" },
+                        { text: "いただきます", reading: "いただきます", en: "Thank you for the meal (before eating)", zh: "我開動了（吃飯前）" }
                     ]
                 }
             }
@@ -388,30 +610,106 @@ const lessonData = [
     },
     {
         lesson: 6,
-        title: "第6課",
+        title: "予定したことを話す",
         days: [
             {
                 day: 1,
                 categories: {
-                    grammar: [
-                        "036：[辞書形 / ない形] つもりです",
-                        "037：[普通形] のに",
-                        "038〜039：能力・可能（再掲）"
-                    ],
+                    grammar: ["044「な形容詞の現在形」", "045「どんな / な形容詞＋名詞」", "046「[行事]があります」"],
                     nouns: [
-                        { text: "のど", reading: "のど", en: "throat", zh: "喉嚨" },
-                        { text: "お腹", reading: "おなか", en: "stomach / belly", zh: "肚子" },
-                        { text: "フランス", reading: "フランス", en: "France", zh: "法國" },
-                        { text: "経済", reading: "けいざい", en: "economics", zh: "經濟" },
-                        { text: "名刺", reading: "めいし", en: "business card", zh: "名片" },
-                        { text: "免許", reading: "めんきょ", en: "license / permit", zh: "執照" },
-                        { text: "焼肉", reading: "やきにく", en: "yakiniku / BBQ", zh: "烤肉" },
-                        { text: "会話", reading: "かいわ", en: "conversation", zh: "會話" },
-                        { text: "操作(します)", reading: "そうさ(します)", en: "operation", zh: "操作" }
+                        { text: "お菓子", reading: "おかし", en: "sweets / snacks", zh: "點心／零食" },
+                        { text: "夜市", reading: "よいち", en: "night market", zh: "夜市" },
+                        { text: "町", reading: "まち", en: "town", zh: "城鎮" },
+                        { text: "結婚式", reading: "けっこんしき", en: "wedding ceremony", zh: "婚禮" },
+                        { text: "遠足", reading: "えんそく", en: "excursion / field trip", zh: "遠足" },
+                        { text: "お祭り", reading: "おまつり", en: "festival", zh: "祭典" },
+                        { text: "予定", reading: "よてい", en: "plan / schedule", zh: "預定" },
+                        { text: "用事", reading: "ようじ", en: "business / matter to attend to", zh: "事情" }
                     ],
-                    adjectives: [
-                        { text: "若い", reading: "わかい", en: "young", zh: "年輕" },
-                        { text: "特別", reading: "とくべつ", en: "special", zh: "特別" }
+                    iAdjectives: [
+                        { text: "あたらしい", reading: "あたらしい", en: "new", zh: "新" },
+                        { text: "ふるい", reading: "ふるい", en: "old", zh: "舊" },
+                        { text: "きたない", reading: "きたない", en: "dirty", zh: "髒" },
+                        { text: "いそがしい", reading: "いそがしい", en: "busy", zh: "忙" }
+                    ],
+                    naAdjectives: [
+                        { text: "にぎやか", reading: "にぎやか", en: "lively / bustling", zh: "熱鬧" },
+                        { text: "しずか", reading: "しずか", en: "quiet", zh: "安靜" },
+                        { text: "べんり", reading: "べんり", en: "convenient", zh: "方便" },
+                        { text: "ふべん", reading: "ふべん", en: "inconvenient", zh: "不方便" },
+                        { text: "すき", reading: "すき", en: "like", zh: "喜歡" },
+                        { text: "きらい", reading: "きらい", en: "hate / dislike", zh: "討厭" },
+                        { text: "きれい", reading: "きれい", en: "beautiful / clean", zh: "美麗／乾淨" },
+                        { text: "ひま", reading: "ひま", en: "free (time)", zh: "有空" },
+                        { text: "しんせつ", reading: "しんせつ", en: "kind", zh: "親切" },
+                        { text: "かんたん", reading: "かんたん", en: "easy / simple", zh: "簡單" },
+                        { text: "ゆうめい", reading: "ゆうめい", en: "famous", zh: "有名" }
+                    ],
+                    expressions: [
+                        { text: "どんな", reading: "どんな", en: "what kind of", zh: "什麼樣的" }
+                    ]
+                }
+            },
+            {
+                day: 2,
+                categories: {
+                    grammar: ["047「い形容詞過去形」", "048「な形容詞過去形」", "049「名詞過去形」", "050「〜はどうでしたか」"],
+                    nouns: [
+                        { text: "休日", reading: "きゅうじつ", en: "holiday / day off", zh: "假日" },
+                        { text: "富士山", reading: "ふじさん", en: "Mt. Fuji", zh: "富士山" },
+                        { text: "抹茶", reading: "まっちゃ", en: "matcha", zh: "抹茶" },
+                        { text: "生活", reading: "せいかつ", en: "life", zh: "生活" },
+                        { text: "テスト", reading: "テスト", en: "test", zh: "考試" },
+                        { text: "スピーチ", reading: "スピーチ", en: "speech", zh: "演講" },
+                        { text: "引っ越し", reading: "ひっこし", en: "moving", zh: "搬家" }
+                    ],
+                    iAdjectives: [
+                        { text: "むずかしい", reading: "むずかしい", en: "difficult", zh: "困難" },
+                        { text: "やさしい", reading: "やさしい", en: "easy / kind", zh: "簡單／親切" },
+                        { text: "たのしい", reading: "たのしい", en: "fun / enjoyable", zh: "有趣" }
+                    ],
+                    naAdjectives: [
+                        { text: "じょうず", reading: "じょうず", en: "good at / skillful", zh: "擅長" },
+                        { text: "へた", reading: "へた", en: "bad at / clumsy", zh: "不擅長" },
+                        { text: "げんき", reading: "げんき", en: "healthy / energetic", zh: "健康" },
+                        { text: "らく", reading: "らく", en: "easy / comfortable", zh: "輕鬆" },
+                        { text: "たいへん", reading: "たいへん", en: "tough / hard", zh: "辛苦" }
+                    ]
+                }
+            },
+            {
+                day: 3,
+                categories: {
+                    grammar: ["051「〜から（理由）」", "052「どうして〜か」", "053「何/どこ/誰も〜ない」", "054「とても/少し/あまり/ぜんぜん」"],
+                    nouns: [
+                        { text: "エアコン", reading: "エアコン", en: "air conditioner", zh: "冷氣" },
+                        { text: "砂糖", reading: "さとう", en: "sugar", zh: "糖" },
+                        { text: "塩", reading: "しお", en: "salt", zh: "鹽" },
+                        { text: "醤油", reading: "しょうゆ", en: "soy sauce", zh: "醬油" },
+                        { text: "風邪", reading: "かぜ", en: "cold (illness)", zh: "感冒" },
+                        { text: "試合", reading: "しあい", en: "match / game", zh: "比賽" },
+                        { text: "質問", reading: "しつもん", en: "question", zh: "提問" }
+                    ],
+                    verbs: [
+                        { text: "つけます", reading: "つけます", en: "turn on", zh: "打開" },
+                        { text: "けします", reading: "けします", en: "turn off", zh: "關掉" },
+                        { text: "いれます", reading: "いれます", en: "put in / add", zh: "放入／加入" },
+                        { text: "だします", reading: "だします", en: "take out / send", zh: "拿出／寄送" },
+                        { text: "でかけます", reading: "でかけます", en: "go out", zh: "出門" },
+                        { text: "かえります", reading: "かえります", en: "return / go home", zh: "回家" }
+                    ],
+                    iAdjectives: [
+                        { text: "ちかい", reading: "ちかい", en: "near", zh: "近" },
+                        { text: "とおい", reading: "とおい", en: "far", zh: "遠" }
+                    ],
+                    naAdjectives: [
+                        { text: "いろいろ", reading: "いろいろ", en: "various", zh: "各種" }
+                    ],
+                    expressions: [
+                        { text: "とても", reading: "とても", en: "very", zh: "非常" },
+                        { text: "あまり", reading: "あまり", en: "not very (with negative)", zh: "不太（接否定）" },
+                        { text: "全然", reading: "ぜんぜん", en: "not at all (with negative)", zh: "完全不（接否定）" },
+                        { text: "どうして", reading: "どうして", en: "why", zh: "為什麼" }
                     ]
                 }
             }
@@ -419,34 +717,109 @@ const lessonData = [
     },
     {
         lesson: 7,
-        title: "第7課",
+        title: "友達と話す",
         days: [
             {
                 day: 1,
                 categories: {
-                    grammar: ["040〜043：比較（〜より、〜のほうが、一番〜）"],
+                    grammar: ["055「い形普通形」", "056「な形普通形」", "057「名詞普通形」", "058「どう？」"],
                     nouns: [
-                        { text: "漫画", reading: "まんが", en: "manga / comic", zh: "漫畫" },
-                        { text: "小説", reading: "しょうせつ", en: "novel", zh: "小說" },
-                        { text: "アニメ", reading: "アニメ", en: "anime", zh: "動畫" },
-                        { text: "番組", reading: "ばんぐみ", en: "TV program", zh: "節目" },
-                        { text: "世界", reading: "せかい", en: "world", zh: "世界" },
-                        { text: "インド", reading: "インド", en: "India", zh: "印度" },
-                        { text: "バドミントン", reading: "バドミントン", en: "badminton", zh: "羽毛球" },
-                        { text: "和食", reading: "わしょく", en: "Japanese food", zh: "日式料理" },
-                        { text: "洋食", reading: "ようしょく", en: "Western food", zh: "西式料理" },
-                        { text: "同じ", reading: "おなじ", en: "same", zh: "相同" }
+                        { text: "家族", reading: "かぞく", en: "family", zh: "家人" },
+                        { text: "兄弟", reading: "きょうだい", en: "siblings", zh: "兄弟姊妹" },
+                        { text: "兄/お兄さん", reading: "あに/おにいさん", en: "older brother", zh: "哥哥" },
+                        { text: "弟", reading: "おとうと", en: "younger brother", zh: "弟弟" },
+                        { text: "姉/お姉さん", reading: "あね/おねえさん", en: "older sister", zh: "姐姐" },
+                        { text: "妹", reading: "いもうと", en: "younger sister", zh: "妹妹" },
+                        { text: "花", reading: "はな", en: "flower", zh: "花" }
                     ],
-                    adjectives: [
-                        { text: "硬い", reading: "かたい", en: "hard", zh: "硬" },
-                        { text: "柔らかい", reading: "やわらかい", en: "soft", zh: "軟" },
-                        { text: "深い", reading: "ふかい", en: "deep", zh: "深" },
-                        { text: "浅い", reading: "あさい", en: "shallow", zh: "淺" },
-                        { text: "詳しい", reading: "くわしい", en: "detailed", zh: "詳細" },
-                        { text: "美しい", reading: "うつくしい", en: "beautiful", zh: "美麗" },
-                        { text: "素晴らしい", reading: "すばらしい", en: "wonderful", zh: "精彩" },
-                        { text: "まじめ", reading: "まじめ", en: "serious", zh: "認真" },
-                        { text: "嫌", reading: "きらい", en: "dislike", zh: "討厭" }
+                    iAdjectives: [
+                        { text: "たかい", reading: "たかい", en: "high / tall", zh: "高" },
+                        { text: "ひくい", reading: "ひくい", en: "low / short", zh: "低" },
+                        { text: "あたたかい", reading: "あたたかい", en: "warm", zh: "溫暖" },
+                        { text: "あぶない", reading: "あぶない", en: "dangerous", zh: "危險" }
+                    ]
+                }
+            },
+            {
+                day: 2,
+                categories: {
+                    grammar: ["059「い形過去普通形」", "060「な形過去普通形」", "061「名詞過去普通形」", "062「どうだった？」"],
+                    nouns: [
+                        { text: "母の日", reading: "ははのひ", en: "Mother's Day", zh: "母親節" },
+                        { text: "歌", reading: "うた", en: "song", zh: "歌" },
+                        { text: "花火", reading: "はなび", en: "fireworks", zh: "煙火" },
+                        { text: "コンサート", reading: "コンサート", en: "concert", zh: "演唱會" },
+                        { text: "選手", reading: "せんしゅ", en: "player / athlete", zh: "選手" },
+                        { text: "お客さん", reading: "おきゃくさん", en: "guest / customer", zh: "客人" }
+                    ],
+                    iAdjectives: [
+                        { text: "ひろい", reading: "ひろい", en: "wide / spacious", zh: "寬廣" },
+                        { text: "せまい", reading: "せまい", en: "narrow / small", zh: "狹窄" },
+                        { text: "はやい", reading: "はやい", en: "fast / early", zh: "快／早" },
+                        { text: "おそい", reading: "おそい", en: "slow / late", zh: "慢／晚" },
+                        { text: "つよい", reading: "つよい", en: "strong", zh: "強" },
+                        { text: "よわい", reading: "よわい", en: "weak", zh: "弱" },
+                        { text: "おおい", reading: "おおい", en: "many / much", zh: "多" },
+                        { text: "すくない", reading: "すくない", en: "few / little", zh: "少" }
+                    ],
+                    naAdjectives: [
+                        { text: "だいじょうぶ", reading: "だいじょうぶ", en: "okay / fine", zh: "沒問題" }
+                    ]
+                }
+            },
+            {
+                day: 3,
+                categories: {
+                    grammar: ["063「動詞辞書形」"],
+                    nouns: [
+                        { text: "祖父/おじいさん", reading: "そふ/おじいさん", en: "grandfather", zh: "祖父／爺爺" },
+                        { text: "祖母/おばあさん", reading: "そぼ/おばあさん", en: "grandmother", zh: "祖母／奶奶" },
+                        { text: "祖父母", reading: "そふぼ", en: "grandparents", zh: "祖父母" },
+                        { text: "いとこ", reading: "いとこ", en: "cousin", zh: "表兄弟姊妹" },
+                        { text: "夫", reading: "おっと", en: "husband", zh: "丈夫" },
+                        { text: "妻", reading: "つま", en: "wife", zh: "妻子" },
+                        { text: "夏休み", reading: "なつやすみ", en: "summer vacation", zh: "暑假" }
+                    ]
+                }
+            },
+            {
+                day: 4,
+                categories: {
+                    grammar: ["064「動詞ない形」", "065「動詞ない形？（勧誘）」", "066「普通形から」"],
+                    nouns: [
+                        { text: "台風", reading: "たいふう", en: "typhoon", zh: "颱風" },
+                        { text: "花火大会", reading: "はなびたいかい", en: "fireworks festival", zh: "煙火大會" }
+                    ],
+                    verbs: [
+                        { text: "わかります", reading: "わかります", en: "understand", zh: "明白" }
+                    ],
+                    iAdjectives: [
+                        { text: "いたい", reading: "いたい", en: "painful / hurt", zh: "痛" }
+                    ],
+                    expressions: [
+                        { text: "これから", reading: "これから", en: "from now on", zh: "從現在開始" },
+                        { text: "そろそろ", reading: "そろそろ", en: "soon / about to", zh: "快要" },
+                        { text: "ちょっと", reading: "ちょっと", en: "a little / briefly", zh: "一下" },
+                        { text: "後で", reading: "あとで", en: "later", zh: "之後" }
+                    ]
+                }
+            },
+            {
+                day: 5,
+                categories: {
+                    grammar: ["067「動詞た形」"],
+                    nouns: [
+                        { text: "ドラマ", reading: "ドラマ", en: "drama / TV series", zh: "連續劇" },
+                        { text: "掃除", reading: "そうじ", en: "cleaning", zh: "打掃" },
+                        { text: "洗濯", reading: "せんたく", en: "laundry / washing", zh: "洗衣服" }
+                    ],
+                    verbs: [
+                        { text: "かちます", reading: "かちます", en: "win", zh: "贏" },
+                        { text: "まけます", reading: "まけます", en: "lose", zh: "輸" }
+                    ],
+                    expressions: [
+                        { text: "もうすぐ", reading: "もうすぐ", en: "very soon", zh: "馬上" },
+                        { text: "すぐに", reading: "すぐに", en: "immediately / right away", zh: "立刻" }
                     ]
                 }
             }
@@ -454,63 +827,108 @@ const lessonData = [
     },
     {
         lesson: 8,
-        title: "第8課",
+        title: "注意や指示を聞く",
         days: [
             {
                 day: 1,
                 categories: {
-                    grammar: [
-                        "044：[普通形] し、〜（並列・理由の列挙）",
-                        "045：[普通形] から（理由）",
-                        "046：どうやって",
-                        "047：[動詞て形] から"
-                    ],
+                    grammar: ["068「動詞て形」", "069「〜てください」", "070「〜までに」"],
                     nouns: [
-                        { text: "文化", reading: "ぶんか", en: "culture", zh: "文化" },
-                        { text: "物価", reading: "ぶっか", en: "prices", zh: "物價" },
-                        { text: "不動産屋", reading: "ふどうさんや", en: "real estate agent", zh: "房地產仲介" },
-                        { text: "家賃", reading: "やちん", en: "rent", zh: "房租" },
-                        { text: "ペット", reading: "ペット", en: "pet", zh: "寵物" },
-                        { text: "改札", reading: "かいさつ", en: "ticket gate", zh: "驗票口" },
-                        { text: "ホーム", reading: "ホーム", en: "platform", zh: "月台" },
-                        { text: "定期券", reading: "ていきけん", en: "commuter pass", zh: "定期票" },
-                        { text: "踏切", reading: "ふみきり", en: "railroad crossing", zh: "平交道" }
+                        { text: "電気", reading: "でんき", en: "electricity / light", zh: "電／燈光" },
+                        { text: "作文", reading: "さくぶん", en: "composition / essay", zh: "作文" },
+                        { text: "場所", reading: "ばしょ", en: "place", zh: "場所" },
+                        { text: "住所", reading: "じゅうしょ", en: "address", zh: "地址" },
+                        { text: "貸出カード", reading: "かしだしかーど", en: "library card", zh: "借書卡" }
+                    ],
+                    verbs: [
+                        { text: "あけます", reading: "あけます", en: "open", zh: "打開" },
+                        { text: "しめます", reading: "しめます", en: "close", zh: "關閉" },
+                        { text: "はなします", reading: "はなします", en: "speak / talk", zh: "說話" },
+                        { text: "よびます", reading: "よびます", en: "call", zh: "呼叫" },
+                        { text: "かります", reading: "かります", en: "borrow", zh: "借" },
+                        { text: "かします", reading: "かします", en: "lend", zh: "借出" },
+                        { text: "かえします", reading: "かえします", en: "return", zh: "歸還" },
+                        { text: "みせます", reading: "みせます", en: "show", zh: "展示" },
+                        { text: "ひろいます", reading: "ひろいます", en: "pick up", zh: "撿起" }
+                    ],
+                    expressions: [
+                        { text: "ゆっくり", reading: "ゆっくり", en: "slowly", zh: "慢慢地" },
+                        { text: "初めて", reading: "はじめて", en: "for the first time", zh: "第一次" }
                     ]
                 }
             },
             {
                 day: 2,
                 categories: {
-                    grammar: [
-                        "048：動詞可能形の作り方",
-                        "049：[名詞] でいいですか"
-                    ],
+                    grammar: ["071「〜ないでください」"],
                     nouns: [
-                        { text: "マンション", reading: "マンション", en: "apartment / condominium", zh: "公寓" },
-                        { text: "航空便", reading: "こうくうびん", en: "airmail", zh: "航空信" },
-                        { text: "船便", reading: "ふなびん", en: "surface mail / sea mail", zh: "船運" },
-                        { text: "切手", reading: "きって", en: "stamp", zh: "郵票" },
-                        { text: "封筒", reading: "ふうとう", en: "envelope", zh: "信封" },
-                        { text: "書留", reading: "かきとめ", en: "registered mail", zh: "掛號信" },
-                        { text: "宅配便", reading: "たくはいびん", en: "delivery service", zh: "宅配" },
-                        { text: "見学(します)", reading: "けんがく(します)", en: "visit / tour", zh: "參觀" },
-                        { text: "申し込み(します)", reading: "もうしこみ(します)", en: "application / registration", zh: "申請" },
-                        { text: "挨拶(します)", reading: "あいさつ(します)", en: "greeting", zh: "問候" }
+                        { text: "ゴミ", reading: "ゴミ", en: "trash / garbage", zh: "垃圾" },
+                        { text: "ノート", reading: "ノート", en: "notebook", zh: "筆記本" },
+                        { text: "ペン", reading: "ペン", en: "pen", zh: "原子筆" },
+                        { text: "鉛筆", reading: "えんぴつ", en: "pencil", zh: "鉛筆" },
+                        { text: "携帯電話", reading: "けいたいでんわ", en: "mobile phone", zh: "手機" }
+                    ],
+                    verbs: [
+                        { text: "はいります", reading: "はいります", en: "enter", zh: "進入" },
+                        { text: "でます", reading: "でます", en: "exit / go out", zh: "出去" },
+                        { text: "さわります", reading: "さわります", en: "touch", zh: "觸摸" },
+                        { text: "つかいます", reading: "つかいます", en: "use", zh: "使用" },
+                        { text: "うごきます", reading: "うごきます", en: "move", zh: "移動" },
+                        { text: "すてます", reading: "すてます", en: "throw away", zh: "丟棄" },
+                        { text: "わすれます", reading: "わすれます", en: "forget", zh: "忘記" }
+                    ],
+                    naAdjectives: [
+                        { text: "しんぱい", reading: "しんぱい", en: "worried / worry", zh: "擔心" }
                     ]
                 }
             },
             {
                 day: 3,
                 categories: {
-                    grammar: [
-                        "050：可能形（能力の表示）",
-                        "051：[疑問詞] でも"
-                    ],
+                    grammar: ["072「〜てはいけません」", "073「〜てもいいです」", "074「[手段]で[動詞]」"],
                     nouns: [
-                        { text: "バスケットボール", reading: "バスケットボール", en: "basketball", zh: "籃球" },
-                        { text: "折り紙", reading: "おりがみ", en: "origami", zh: "摺紙" },
-                        { text: "親子丼", reading: "おやこどん", en: "oyakodon (chicken and egg rice bowl)", zh: "親子丼" },
-                        { text: "都合", reading: "つごう", en: "circumstances / convenience", zh: "情況／方便" }
+                        { text: "ニュース", reading: "ニュース", en: "news", zh: "新聞" },
+                        { text: "ラジオ", reading: "ラジオ", en: "radio", zh: "收音機" },
+                        { text: "音楽", reading: "おんがく", en: "music", zh: "音樂" },
+                        { text: "はさみ", reading: "はさみ", en: "scissors", zh: "剪刀" },
+                        { text: "紙", reading: "かみ", en: "paper", zh: "紙" },
+                        { text: "シャープペンシル", reading: "シャープペンシル", en: "mechanical pencil", zh: "自動鉛筆" },
+                        { text: "消しゴム", reading: "けしごむ", en: "eraser", zh: "橡皮擦" },
+                        { text: "お箸", reading: "おはし", en: "chopsticks", zh: "筷子" }
+                    ],
+                    verbs: [
+                        { text: "おきます（置く）", reading: "おきます", en: "put / place", zh: "放" },
+                        { text: "とめます", reading: "とめます", en: "stop", zh: "停止" },
+                        { text: "すわります", reading: "すわります", en: "sit", zh: "坐" },
+                        { text: "たちます", reading: "たちます", en: "stand", zh: "站" },
+                        { text: "ききます", reading: "ききます", en: "listen", zh: "聽" },
+                        { text: "きります", reading: "きります", en: "cut", zh: "切" },
+                        { text: "いいます", reading: "いいます", en: "say", zh: "說" }
+                    ]
+                }
+            },
+            {
+                day: 4,
+                categories: {
+                    grammar: ["075「〜ています（進行・状態）」", "076「もう〜 / まだ〜」"],
+                    nouns: [
+                        { text: "パスポート", reading: "パスポート", en: "passport", zh: "護照" },
+                        { text: "カード", reading: "カード", en: "card", zh: "卡片" },
+                        { text: "プレゼント", reading: "プレゼント", en: "present / gift", zh: "禮物" },
+                        { text: "説明", reading: "せつめい", en: "explanation", zh: "說明" },
+                        { text: "準備", reading: "じゅんび", en: "preparation", zh: "準備" },
+                        { text: "料理", reading: "りょうり", en: "cooking / dish", zh: "料理／菜" }
+                    ],
+                    verbs: [
+                        { text: "おぼえます", reading: "おぼえます", en: "memorize / remember", zh: "記住" },
+                        { text: "かんがえます", reading: "かんがえます", en: "think", zh: "思考" },
+                        { text: "さがします", reading: "さがします", en: "look for / search", zh: "尋找" },
+                        { text: "つくります", reading: "つくります", en: "make / create", zh: "製作" },
+                        { text: "ききます（先生に）", reading: "ききます", en: "ask (teacher)", zh: "詢問（老師）" }
+                    ],
+                    expressions: [
+                        { text: "楽しみです", reading: "たのしみです", en: "looking forward to", zh: "期待" },
+                        { text: "そうですね", reading: "そうですね", en: "I see / That's right", zh: "是啊／是這樣啊" }
                     ]
                 }
             }
@@ -518,43 +936,55 @@ const lessonData = [
     },
     {
         lesson: 9,
-        title: "第9課",
+        title: "人や町を紹介する",
         days: [
             {
                 day: 1,
                 categories: {
-                    grammar: [
-                        "052：〜が見えます",
-                        "053：〜が聞こえます",
-                        "054〜056：動詞句の名詞化（〜のが/のを/のは）"
-                    ],
+                    grammar: ["077「〜ています（着用）」", "078「〜ている[名詞]」"],
                     nouns: [
-                        { text: "景色", reading: "けしき", en: "scenery / view", zh: "景色" },
-                        { text: "夜景", reading: "やけい", en: "night view", zh: "夜景" },
-                        { text: "音", reading: "おと", en: "sound", zh: "聲音" },
-                        { text: "声", reading: "こえ", en: "voice", zh: "聲音（人聲）" },
-                        { text: "鳴き声", reading: "なきごえ", en: "animal cry / call", zh: "鳴叫聲" },
-                        { text: "鳥", reading: "とり", en: "bird", zh: "鳥" },
-                        { text: "応援(します)", reading: "おうえん(します)", en: "cheering / support", zh: "應援" }
+                        { text: "腕時計", reading: "うでどけい", en: "wristwatch", zh: "手錶" },
+                        { text: "着物", reading: "きもの", en: "kimono", zh: "和服" },
+                        { text: "Tシャツ", reading: "Tシャツ", en: "T-shirt", zh: "T恤" },
+                        { text: "ズボン", reading: "ズボン", en: "pants / trousers", zh: "褲子" },
+                        { text: "スカート", reading: "スカート", en: "skirt", zh: "裙子" },
+                        { text: "スーツ", reading: "スーツ", en: "suit", zh: "西裝" },
+                        { text: "コンタクトレンズ", reading: "コンタクトレンズ", en: "contact lenses", zh: "隱形眼鏡" },
+                        { text: "授業", reading: "じゅぎょう", en: "class", zh: "上課" }
                     ],
-                    expressions: [
-                        { text: "気持ちがいい", reading: "きもちがいい", en: "feels good", zh: "感覺舒服" }
+                    verbs: [
+                        { text: "きます（着る）", reading: "きます", en: "put on (upper body)", zh: "穿（上半身）" },
+                        { text: "はきます", reading: "はきます", en: "put on (lower body)", zh: "穿（下半身）" },
+                        { text: "ぬぎます", reading: "ぬぎます", en: "take off (clothes)", zh: "脫（衣服）" },
+                        { text: "つけます", reading: "つけます", en: "put on (accessories)", zh: "戴（配件）" },
+                        { text: "かけます", reading: "かけます", en: "put on (glasses)", zh: "戴（眼鏡）" },
+                        { text: "かぶります", reading: "かぶります", en: "put on (hat)", zh: "戴（帽子）" },
+                        { text: "します（ネクタイを）", reading: "します", en: "put on (tie)", zh: "戴（領帶）" }
                     ]
                 }
             },
             {
                 day: 2,
                 categories: {
-                    grammar: [
-                        "057：〜ようになります",
-                        "058：[名詞] が [自動詞]",
-                        "059：[名詞] が [動詞ています（自動詞）]"
-                    ],
+                    grammar: ["079「〜ています（習慣・住所等）」", "080「[動詞普通形]名詞（連体修飾）」", "081「〜くて / 〜で（並列）」"],
                     nouns: [
-                        { text: "なす", reading: "なす", en: "eggplant", zh: "茄子" },
-                        { text: "カーテン", reading: "カーテン", en: "curtain", zh: "窗簾" },
-                        { text: "カレンダー", reading: "カレンダー", en: "calendar", zh: "日曆" },
-                        { text: "故障(します)", reading: "こしょう(します)", en: "breakdown / malfunction", zh: "故障" }
+                        { text: "病院", reading: "びょういん", en: "hospital", zh: "醫院" },
+                        { text: "高校", reading: "こうこう", en: "high school", zh: "高中" },
+                        { text: "服", reading: "ふく", en: "clothes", zh: "衣服" },
+                        { text: "結婚", reading: "けっこん", en: "marriage", zh: "結婚" }
+                    ],
+                    verbs: [
+                        { text: "すみます", reading: "すみます", en: "live (in a place)", zh: "居住" },
+                        { text: "はたらきます", reading: "はたらきます", en: "work", zh: "工作" },
+                        { text: "おしえます", reading: "おしえます", en: "teach", zh: "教" },
+                        { text: "うります", reading: "うります", en: "sell", zh: "賣" },
+                        { text: "しります", reading: "しります", en: "know (a person/place)", zh: "認識（人／地方）" }
+                    ],
+                    iAdjectives: [
+                        { text: "あかるい", reading: "あかるい", en: "bright", zh: "明亮" },
+                        { text: "くらい", reading: "くらい", en: "dark", zh: "暗" },
+                        { text: "かわいい", reading: "かわいい", en: "cute", zh: "可愛" },
+                        { text: "やさしい", reading: "やさしい", en: "kind / gentle", zh: "溫柔" }
                     ]
                 }
             }
@@ -562,75 +992,83 @@ const lessonData = [
     },
     {
         lesson: 10,
-        title: "第10課",
+        title: "プレゼント",
         days: [
             {
                 day: 1,
                 categories: {
-                    grammar: [
-                        "060：[普通形] 場合",
-                        "061：[名詞] のとおり（に）",
-                        "062：[動詞た形] とおり（に）"
-                    ],
+                    grammar: ["082「N1はN2が形容詞です」", "083「〜が（逆接）」", "084「〜と思います」"],
                     nouns: [
-                        { text: "地震", reading: "じしん", en: "earthquake", zh: "地震" },
-                        { text: "事故", reading: "じこ", en: "accident", zh: "事故" },
-                        { text: "警察", reading: "けいさつ", en: "police", zh: "警察" },
-                        { text: "身分証", reading: "みぶんしょう", en: "ID card", zh: "身分證" },
-                        { text: "ビザ", reading: "ビザ", en: "visa", zh: "簽證" },
-                        { text: "レシピ", reading: "レシピ", en: "recipe", zh: "食譜" },
-                        { text: "マニュアル", reading: "マニュアル", en: "manual", zh: "手冊" },
-                        { text: "見本", reading: "みほん", en: "sample", zh: "樣本" },
-                        { text: "説明書", reading: "せつめいしょ", en: "instruction manual", zh: "說明書" },
-                        { text: "天気予報", reading: "てんきよほう", en: "weather forecast", zh: "天氣預報" }
+                        { text: "顔", reading: "かお", en: "face", zh: "臉" },
+                        { text: "目", reading: "め", en: "eyes", zh: "眼睛" },
+                        { text: "口", reading: "くち", en: "mouth", zh: "嘴巴" },
+                        { text: "鼻", reading: "はな", en: "nose", zh: "鼻子" },
+                        { text: "耳", reading: "みみ", en: "ears", zh: "耳朵" },
+                        { text: "頭", reading: "あたま", en: "head", zh: "頭" },
+                        { text: "髪", reading: "かみ", en: "hair", zh: "頭髮" },
+                        { text: "体", reading: "からだ", en: "body", zh: "身體" },
+                        { text: "背", reading: "せ", en: "back", zh: "背部" },
+                        { text: "足", reading: "あし", en: "legs / feet", zh: "腳" },
+                        { text: "手", reading: "て", en: "hands", zh: "手" }
                     ],
-                    counters: [
-                        { text: "期間の数え方（一か月〜十か月、何か月）", reading: "きかんのかぞえかた（いっかげつ〜じゅっかげつ、なんかげつ）", en: "Counting duration (1-10 months, how many months)", zh: "期間數法（一個月〜十個月、幾個月）" }
+                    verbs: [
+                        { text: "ふります", reading: "ふります", en: "fall (rain/snow)", zh: "下（雨／雪）" },
+                        { text: "おもいます", reading: "おもいます", en: "think", zh: "認為" },
+                        { text: "おくれます", reading: "おくれます", en: "be late", zh: "遲到" }
+                    ],
+                    iAdjectives: [
+                        { text: "(せが)たかい", reading: "(せが)たかい", en: "tall", zh: "高" },
+                        { text: "ながい", reading: "ながい", en: "long", zh: "長" },
+                        { text: "みじかい", reading: "みじかい", en: "short", zh: "短" }
                     ]
                 }
             },
             {
                 day: 2,
                 categories: {
-                    grammar: [
-                        "063：[ない形] なければなりません",
-                        "064：[動詞て形] きます（動作後の戻り・開始）",
-                        "065：[動詞て形] いきます（離脱・継続）",
-                        "066：[動詞て形] きます（往復・接近）"
-                    ],
+                    grammar: ["085「〜にあげます」", "086「〜にもらいます」", "087「〜ましょうか（相談）」"],
                     nouns: [
-                        { text: "課外活動", reading: "かがいかつどう", en: "extracurricular activities", zh: "課外活動" },
-                        { text: "山登り", reading: "やまのぼり", en: "mountain climbing", zh: "登山" },
-                        { text: "日焼け止め", reading: "ひやけどめ", en: "sunscreen", zh: "防曬霜" },
-                        { text: "歯医者", reading: "はいしゃ", en: "dentist", zh: "牙醫" },
-                        { text: "世話(します)", reading: "せわ(します)", en: "care / look after", zh: "照顧" },
-                        { text: "集合(します)", reading: "しゅうごう(します)", en: "gathering / assembly", zh: "集合" }
+                        { text: "年賀状", reading: "ねんがじょう", en: "New Year's card", zh: "年賀卡" },
+                        { text: "財布", reading: "さいふ", en: "wallet", zh: "錢包" },
+                        { text: "お皿", reading: "おさら", en: "plate", zh: "盤子" },
+                        { text: "コップ", reading: "コップ", en: "cup", zh: "杯子" },
+                        { text: "クッキー", reading: "クッキー", en: "cookie", zh: "餅乾" }
                     ],
-                    adjectives: [
-                        { text: "一生懸命", reading: "いっしょうけんめい", en: "hard / with all one's might", zh: "拼命" }
+                    verbs: [
+                        { text: "あげます", reading: "あげます", en: "give", zh: "給" },
+                        { text: "もらいます", reading: "もらいます", en: "receive", zh: "收到" }
+                    ],
+                    counters: [
+                        { text: "〜ほん（本）", reading: "〜ほん（ほん）", en: "~ (long thin objects)", zh: "〜（長細物體）" },
+                        { text: "〜さつ（冊）", reading: "〜さつ（さつ）", en: "~ (bound volumes)", zh: "〜（冊）" },
+                        { text: "〜まい（枚）", reading: "〜まい（まい）", en: "~ (flat objects)", zh: "〜（扁平物體）" }
                     ]
                 }
             },
             {
                 day: 3,
                 categories: {
-                    grammar: [
-                        "067：[普通形] そうです（伝聞）",
-                        "068：[普通形] らしいです",
-                        "069：[普通形] と言っていました",
-                        "070〜071：〜ように伝えてください / 言ってください"
-                    ],
+                    grammar: ["088「〜てもらいます」", "089「〜てあげます」"],
                     nouns: [
-                        { text: "証明写真", reading: "しょうめいしゃしん", en: "ID photo", zh: "證件照" },
-                        { text: "噂", reading: "うわさ", en: "rumor", zh: "謠言" },
-                        { text: "幽霊", reading: "ゆうれい", en: "ghost", zh: "幽靈" },
-                        { text: "折り返し", reading: "おりかえし", en: "return (call/message)", zh: "回覆" },
-                        { text: "離婚(します)", reading: "りこん(します)", en: "divorce", zh: "離婚" },
-                        { text: "優勝(します)", reading: "ゆうしょう(します)", en: "winning / championship", zh: "優勝" },
-                        { text: "キャンセル(します)", reading: "キャンセル(します)", en: "cancel", zh: "取消" }
+                        { text: "遊園地", reading: "ゆうえんち", en: "amusement park", zh: "遊樂園" },
+                        { text: "水族館", reading: "すいぞくかん", en: "aquarium", zh: "水族館" },
+                        { text: "薬", reading: "くすり", en: "medicine", zh: "藥" },
+                        { text: "案内", reading: "あんない", en: "guidance / guide", zh: "導覽" },
+                        { text: "予約", reading: "よやく", en: "reservation", zh: "預約" }
                     ],
-                    expressions: [
-                        { text: "きちんと", reading: "きちんと", en: "properly / neatly", zh: "好好地" }
+                    verbs: [
+                        { text: "のみます（薬を）", reading: "のみます", en: "take (medicine)", zh: "吃（藥）" },
+                        { text: "もちます", reading: "もちます", en: "hold / carry", zh: "拿／提" },
+                        { text: "てつだいます", reading: "てつだいます", en: "help", zh: "幫忙" },
+                        { text: "きめます", reading: "きめます", en: "decide", zh: "決定" },
+                        { text: "なおします", reading: "なおします", en: "fix / repair", zh: "修理" },
+                        { text: "つれていきます/きます", reading: "つれていきます/きます", en: "take (someone) / bring (someone)", zh: "帶（某人）去／來" },
+                        { text: "もっていきます/きます", reading: "もっていきます/きます", en: "take (something) / bring (something)", zh: "帶（某物）去／來" }
+                    ],
+                    iAdjectives: [
+                        { text: "ねむい", reading: "ねむい", en: "sleepy", zh: "想睡" },
+                        { text: "うれしい", reading: "うれしい", en: "happy / glad", zh: "高興" },
+                        { text: "かなしい", reading: "かなしい", en: "sad", zh: "悲傷" }
                     ]
                 }
             }
@@ -638,79 +1076,48 @@ const lessonData = [
     },
     {
         lesson: 11,
-        title: "第11課",
+        title: "手伝う",
         days: [
             {
                 day: 1,
                 categories: {
-                    grammar: [
-                        "072：動詞命令形",
-                        "073：動詞禁止形",
-                        "074：[動詞ます形] なさい"
-                    ],
+                    grammar: ["090「〜ましょうか（手伝い）」", "091「て/くて/で（原因）」"],
                     nouns: [
-                        { text: "チャイム", reading: "チャイム", en: "chime", zh: "鈴聲" },
-                        { text: "ライト", reading: "ライト", en: "light", zh: "燈光" },
-                        { text: "チーム", reading: "チーム", en: "team", zh: "隊伍" },
-                        { text: "アウト", reading: "アウト", en: "out", zh: "出局" },
-                        { text: "決勝", reading: "けっしょう", en: "final match", zh: "決賽" },
-                        { text: "進入禁止", reading: "しんにゅうきんし", en: "no entry", zh: "禁止進入" }
+                        { text: "そば", reading: "そば", en: "nearby / side", zh: "附近／旁邊" },
+                        { text: "ピアノ", reading: "ピアノ", en: "piano", zh: "鋼琴" },
+                        { text: "ギター", reading: "ギター", en: "guitar", zh: "吉他" },
+                        { text: "アンケート", reading: "アンケート", en: "questionnaire", zh: "問卷" },
+                        { text: "電池", reading: "でんち", en: "battery", zh: "電池" },
+                        { text: "修理", reading: "しゅうり", en: "repair", zh: "修理" }
                     ],
-                    adjectives: [
-                        { text: "絶対", reading: "ぜったい", en: "absolutely", zh: "絕對" }
+                    verbs: [
+                        { text: "ひきます（弾く）", reading: "ひきます", en: "play (instrument)", zh: "彈（樂器）" },
+                        { text: "おわります", reading: "おわります", en: "finish / end", zh: "結束" },
+                        { text: "つかれます", reading: "つかれます", en: "get tired", zh: "累" },
+                        { text: "かえます（換える）", reading: "かえます", en: "change / exchange", zh: "更換" },
+                        { text: "あつめます", reading: "あつめます", en: "collect", zh: "收集" },
+                        { text: "たすかります", reading: "たすかります", en: "be saved / be helped", zh: "得救／被幫助" }
+                    ],
+                    expressions: [
+                        { text: "たくさん", reading: "たくさん", en: "a lot / many", zh: "很多" }
                     ]
                 }
             },
             {
                 day: 2,
                 categories: {
-                    grammar: [
-                        "075：[普通形] かもしれません",
-                        "076：[条件形 / て形] も（逆接）"
-                    ],
+                    grammar: ["092「〜がくれます」", "093「〜が〜てくれます」"],
                     nouns: [
-                        { text: "球場", reading: "きゅうじょう", en: "stadium / ballpark", zh: "球場" },
-                        { text: "ドーム", reading: "ドーム", en: "dome", zh: "巨蛋" },
-                        { text: "席", reading: "せき", en: "seat", zh: "座位" },
-                        { text: "電源", reading: "でんげん", en: "power source", zh: "電源" },
-                        { text: "びっくり(します)", reading: "びっくり(します)", en: "surprise", zh: "驚訝" },
-                        { text: "安心(します)", reading: "あんしん(します)", en: "relief / feel at ease", zh: "安心" },
-                        { text: "緊張(します)", reading: "きんちょう(します)", en: "nervous / tension", zh: "緊張" }
+                        { text: "チケット", reading: "チケット", en: "ticket", zh: "票" },
+                        { text: "クラスメイト", reading: "クラスメイト", en: "classmate", zh: "同學" },
+                        { text: "東京スカイツリー", reading: "とうきょうスカイツリー", en: "Tokyo Skytree", zh: "東京晴空塔" },
+                        { text: "弁当", reading: "べんとう", en: "bento / boxed lunch", zh: "便當" },
+                        { text: "同僚", reading: "どうりょう", en: "colleague", zh: "同事" },
+                        { text: "今度", reading: "こんど", en: "next time / this time", zh: "下次／這次" }
                     ],
-                    counters: [
-                        { text: "回数の数え方（一回〜十回、何回）", reading: "かいすうのかぞえかた（いっかい〜じゅっかい、なんかい）", en: "Counting times (1-10 times, how many times)", zh: "次數數法（一次〜十次、幾次）" }
-                    ]
-                }
-            },
-            {
-                day: 3,
-                categories: {
-                    grammar: [
-                        "077：[普通形] でしょう",
-                        "078：動詞受身形の作り方"
-                    ],
-                    nouns: [
-                        { text: "展覧会", reading: "てんらんかい", en: "exhibition", zh: "展覽會" },
-                        { text: "セーター", reading: "セーター", en: "sweater", zh: "毛衣" },
-                        { text: "マフラー", reading: "マフラー", en: "scarf", zh: "圍巾" },
-                        { text: "手袋", reading: "てぶくろ", en: "gloves", zh: "手套" },
-                        { text: "失敗(します)", reading: "しっぱい(します)", en: "failure / fail", zh: "失敗" }
-                    ]
-                }
-            },
-            {
-                day: 4,
-                categories: {
-                    grammar: ["079：動詞受身形の用法（被害・社会的受身等）"],
-                    nouns: [
-                        { text: "オリンピック", reading: "オリンピック", en: "Olympics", zh: "奧運" },
-                        { text: "電球", reading: "でんきゅう", en: "light bulb", zh: "燈泡" },
-                        { text: "泥棒", reading: "どろぼう", en: "thief", zh: "小偷" },
-                        { text: "満員電車", reading: "まんいんでんしゃ", en: "crowded train", zh: "擁擠的電車" },
-                        { text: "ハイヒール", reading: "ハイヒール", en: "high heels", zh: "高跟鞋" },
-                        { text: "輸出(します)", reading: "ゆしゅつ(します)", en: "export", zh: "出口" },
-                        { text: "輸入(します)", reading: "ゆにゅう(します)", en: "import", zh: "進口" },
-                        { text: "発明(します)", reading: "はつめい(します)", en: "invention / invent", zh: "發明" }
+                    verbs: [
+                        { text: "くれます", reading: "くれます", en: "give (to me)", zh: "給（我）" },
+                        { text: "だします", reading: "だします", en: "send / hand in", zh: "寄送／提交" }
                     ]
                 }
             }
@@ -718,31 +1125,83 @@ const lessonData = [
     },
     {
         lesson: 12,
-        title: "第12課",
+        title: "お願いする",
         days: [
             {
                 day: 1,
                 categories: {
-                    grammar: [
-                        "080：[動詞て形] おきます",
-                        "081：[普通形] はずです",
-                        "082：[動詞て形] あります"
-                    ],
+                    grammar: ["094「〜てもらえませんか/いただけませんか」", "095「[ます形]方」", "096「て形、〜（順序）」"],
                     nouns: [
-                        { text: "彼氏", reading: "かれし", en: "boyfriend", zh: "男朋友" },
-                        { text: "彼女", reading: "かのじょ", en: "girlfriend", zh: "女朋友" },
-                        { text: "空", reading: "そら", en: "sky", zh: "天空" },
-                        { text: "壁", reading: "かべ", en: "wall", zh: "牆壁" },
-                        { text: "ポスター", reading: "ポスター", en: "poster", zh: "海報" },
-                        { text: "リモコン", reading: "リモコン", en: "remote control", zh: "遙控器" },
-                        { text: "クリスマスツリー", reading: "クリスマスツリー", en: "Christmas tree", zh: "聖誕樹" },
-                        { text: "原稿", reading: "げんこう", en: "draft / manuscript", zh: "草稿" },
-                        { text: "スライド", reading: "スライド", en: "slide", zh: "投影片" },
-                        { text: "発表(します)", reading: "はっぴょう(します)", en: "presentation / announce", zh: "發表" },
-                        { text: "成功(します)", reading: "せいこう(します)", en: "success / succeed", zh: "成功" }
+                        { text: "先輩", reading: "せんぱい", en: "senior", zh: "前輩" },
+                        { text: "後輩", reading: "こうはい", en: "junior", zh: "後輩" },
+                        { text: "インターネット", reading: "インターネット", en: "internet", zh: "網際網路" },
+                        { text: "書類", reading: "しょるい", en: "documents", zh: "文件" },
+                        { text: "機械", reading: "きかい", en: "machine", zh: "機器" },
+                        { text: "コピー機", reading: "コピーき", en: "copy machine", zh: "影印機" },
+                        { text: "ATM", reading: "ATM", en: "ATM", zh: "自動提款機" },
+                        { text: "暗証番号", reading: "あんしょうばんごう", en: "PIN number", zh: "密碼" },
+                        { text: "キャッシュカード", reading: "キャッシュカード", en: "cash card", zh: "現金卡" },
+                        { text: "クレジットカード", reading: "クレジットカード", en: "credit card", zh: "信用卡" },
+                        { text: "お湯", reading: "おゆ", en: "hot water", zh: "熱水" },
+                        { text: "シャワー", reading: "シャワー", en: "shower", zh: "淋浴" },
+                        { text: "高速バス", reading: "こうそくバス", en: "highway bus", zh: "高速公路巴士" },
+                        { text: "河口湖", reading: "かわぐちこ", en: "Lake Kawaguchi", zh: "河口湖" },
+                        { text: "卵", reading: "たまご", en: "egg", zh: "蛋" },
+                        { text: "完成", reading: "かんせい", en: "completion", zh: "完成" }
                     ],
-                    adjectives: [
-                        { text: "細かい(お金)", reading: "こまかい(おかね)", en: "small change (money)", zh: "零錢" }
+                    verbs: [
+                        { text: "あらいます", reading: "あらいます", en: "wash", zh: "洗" },
+                        { text: "あびます（シャワーを）", reading: "あびます", en: "take (a shower)", zh: "洗（淋浴）" },
+                        { text: "とります（取る）", reading: "とります", en: "take / get", zh: "拿／取" },
+                        { text: "しらべます", reading: "しらべます", en: "investigate / check", zh: "調查" },
+                        { text: "はらいます", reading: "はらいます", en: "pay", zh: "支付" },
+                        { text: "いためます", reading: "いためます", en: "fry", zh: "炒" }
+                    ],
+                    expressions: [
+                        { text: "お金をおろします", reading: "おかねをおろします", en: "withdraw money", zh: "提款" }
+                    ]
+                }
+            },
+            {
+                day: 2,
+                categories: {
+                    grammar: ["097「名詞の前に」", "098「[辞書形]前に」", "099「〜てみます」"],
+                    nouns: [
+                        { text: "お土産", reading: "おみやげ", en: "souvenir", zh: "紀念品" },
+                        { text: "資料", reading: "しりょう", en: "materials / data", zh: "資料" },
+                        { text: "歯", reading: "は", en: "tooth / teeth", zh: "牙齒" },
+                        { text: "ノック", reading: "ノック", en: "knock", zh: "敲門" },
+                        { text: "予習", reading: "よしゅう", en: "preview", zh: "預習" },
+                        { text: "復習", reading: "ふくしゅう", en: "review", zh: "複習" }
+                    ],
+                    verbs: [
+                        { text: "さそいます", reading: "さそいます", en: "invite", zh: "邀請" },
+                        { text: "みがきます", reading: "みがきます", en: "brush (teeth)", zh: "刷（牙）" },
+                        { text: "はじめます", reading: "はじめます", en: "start / begin", zh: "開始" }
+                    ]
+                }
+            },
+            {
+                day: 3,
+                categories: {
+                    grammar: ["100「〜ので」", "101「〜なくてもいいですか」"],
+                    nouns: [
+                        { text: "熱", reading: "ねつ", en: "fever", zh: "發燒" },
+                        { text: "運動", reading: "うんどう", en: "exercise", zh: "運動" }
+                    ],
+                    verbs: [
+                        { text: "いそぎます", reading: "いそぎます", en: "hurry", zh: "趕快" },
+                        { text: "なおります", reading: "なおります", en: "get better / heal", zh: "好轉／痊癒" }
+                    ],
+                    iAdjectives: [
+                        { text: "うるさい", reading: "うるさい", en: "noisy", zh: "吵" }
+                    ],
+                    expressions: [
+                        { text: "いつも", reading: "いつも", en: "always", zh: "總是" },
+                        { text: "よく", reading: "よく", en: "often / well", zh: "經常／好" },
+                        { text: "たまに", reading: "たまに", en: "sometimes / occasionally", zh: "偶爾" },
+                        { text: "気をつけてください", reading: "きをつけてください", en: "Please be careful", zh: "請小心" },
+                        { text: "お大事に", reading: "おだいじに", en: "Get well soon", zh: "早日康復" }
                     ]
                 }
             }
@@ -750,322 +1209,114 @@ const lessonData = [
     },
     {
         lesson: 13,
-        title: "第13課",
+        title: "休みの過ごし方",
         days: [
             {
                 day: 1,
                 categories: {
-                    grammar: [
-                        "083：[い形容詞] そうです（様態）",
-                        "084：[名詞] に [名詞]（頻度）",
-                        "085：[辞書形 / ない形] ようにします"
-                    ],
+                    grammar: ["102「〜んです」", "103「どうして〜んですか」"],
                     nouns: [
-                        { text: "美容院", reading: "びよういん", en: "beauty salon", zh: "美容院" },
-                        { text: "捻挫(します)", reading: "ねんざ(します)", en: "sprain", zh: "扭傷" },
-                        { text: "注射(します)", reading: "ちゅうしゃ(します)", en: "injection / shot", zh: "注射" },
-                        { text: "点滴(します)", reading: "てんてき(します)", en: "IV drip", zh: "點滴" }
+                        { text: "靴下", reading: "くつした", en: "socks", zh: "襪子" },
+                        { text: "牛乳", reading: "ぎゅうにゅう", en: "milk", zh: "牛奶" },
+                        { text: "ドーナツ", reading: "ドーナツ", en: "donut", zh: "甜甜圈" },
+                        { text: "プリン", reading: "プリン", en: "pudding", zh: "布丁" },
+                        { text: "アイスクリーム", reading: "アイスクリーム", en: "ice cream", zh: "冰淇淋" },
+                        { text: "残業", reading: "ざんぎょう", en: "overtime work", zh: "加班" },
+                        { text: "出張", reading: "しゅっちょう", en: "business trip", zh: "出差" }
                     ],
-                    counters: [
-                        { text: "期間の数え方（一週間〜十週間、何週間）", reading: "きかんのかぞえかた（いっしゅうかん〜じゅっしゅうかん、なんしゅうかん）", en: "Counting duration (1-10 weeks, how many weeks)", zh: "期間數法（一週〜十週、幾週）" }
-                    ]
-                }
-            },
-            {
-                day: 2,
-                categories: {
-                    grammar: [
-                        "086：[普通形] ようです / みたいです",
-                        "087：[動詞た形] ばかりです",
-                        "088：[辞書形 / た形 / ている] ところです"
-                    ],
-                    nouns: [
-                        { text: "咳", reading: "せき", en: "cough", zh: "咳嗽" },
-                        { text: "留守", reading: "るす", en: "absence / not at home", zh: "不在" },
-                        { text: "入社(します)", reading: "にゅうしゃ(します)", en: "joining a company", zh: "入職" }
+                    verbs: [
+                        { text: "ひきます（風邪を）", reading: "ひきます", en: "catch (a cold)", zh: "感冒" },
+                        { text: "かけます（電話を）", reading: "かけます", en: "make (a phone call)", zh: "打（電話）" },
+                        { text: "でます（電話に）", reading: "でます", en: "answer (phone)", zh: "接（電話）" },
+                        { text: "ころびます", reading: "ころびます", en: "fall down", zh: "跌倒" }
                     ],
                     expressions: [
-                        { text: "もしもし", reading: "もしもし", en: "hello (on phone)", zh: "喂（電話）" },
-                        { text: "後で", reading: "あとで", en: "later", zh: "之後" }
-                    ]
-                }
-            }
-        ]
-    },
-    {
-        lesson: 14,
-        title: "第14課",
-        days: [
-            {
-                day: 1,
-                categories: {
-                    grammar: [
-                        "089：[辞書形 / ない形] ことにします",
-                        "090〜091：[な形] にします / [い形] くします"
-                    ],
-                    nouns: [
-                        { text: "思い出", reading: "おもいで", en: "memory / reminiscence", zh: "回憶" },
-                        { text: "ファイル", reading: "ファイル", en: "file", zh: "檔案" },
-                        { text: "クリップ", reading: "クリップ", en: "clip", zh: "夾子" },
-                        { text: "奈良", reading: "なら", en: "Nara", zh: "奈良" }
-                    ],
-                    adjectives: [
-                        { text: "太い", reading: "ふとい", en: "thick", zh: "粗" },
-                        { text: "細い", reading: "ほそい", en: "thin", zh: "細" },
-                        { text: "厚い", reading: "あつい", en: "thick", zh: "厚" },
-                        { text: "薄い", reading: "うすい", en: "thin", zh: "薄" },
-                        { text: "丁寧", reading: "ていねい", en: "polite", zh: "禮貌" },
-                        { text: "素敵", reading: "すてき", en: "wonderful / lovely", zh: "精彩" },
-                        { text: "大切", reading: "たいせつ", en: "important / precious", zh: "重要" },
-                        { text: "無駄", reading: "むだ", en: "wasteful", zh: "浪費" }
+                        { text: "どうしたんですか", reading: "どうしたんですか", en: "What happened?", zh: "怎麼了？" }
                     ]
                 }
             },
             {
                 day: 2,
                 categories: {
-                    grammar: [
-                        "092：[動詞ます形] そうです（兆候）",
-                        "093〜094：[名詞] のまま / [動詞た形] まま"
-                    ],
+                    grammar: ["104「〜たら（完了後）」", "105「もし〜たら」"],
                     nouns: [
-                        { text: "生", reading: "なま", en: "raw", zh: "生的" },
-                        { text: "ひも", reading: "ひも", en: "string / cord", zh: "繩子" },
-                        { text: "ガソリン", reading: "ガソリン", en: "gasoline", zh: "汽油" },
-                        { text: "ガイドブック", reading: "ガイドブック", en: "guidebook", zh: "旅遊指南" },
-                        { text: "渋滞(します)", reading: "じゅうたい(します)", en: "traffic jam", zh: "交通堵塞" }
+                        { text: "〜億", reading: "〜おく", en: "~ hundred million", zh: "〜億" },
+                        { text: "宝くじ", reading: "たからくじ", en: "lottery ticket", zh: "彩票" },
+                        { text: "DVD", reading: "DVD", en: "DVD", zh: "DVD" },
+                        { text: "保険証", reading: "ほけんしょう", en: "insurance card", zh: "保險證" },
+                        { text: "ラーメン屋", reading: "ラーメンや", en: "ramen shop", zh: "拉麵店" },
+                        { text: "ほか", reading: "ほか", en: "other / besides", zh: "其他" },
+                        { text: "人気", reading: "にんき", en: "popularity", zh: "人氣" },
+                        { text: "卒業", reading: "そつぎょう", en: "graduation", zh: "畢業" }
+                    ],
+                    verbs: [
+                        { text: "つきます", reading: "つきます", en: "arrive / turn on", zh: "到達／開啟" },
+                        { text: "まにあいます", reading: "まにあいます", en: "be in time / catch", zh: "趕上" },
+                        { text: "あたります", reading: "あたります", en: "hit / win (lottery)", zh: "中（獎）" }
+                    ],
+                    iAdjectives: [
+                        { text: "あつい（熱い）", reading: "あつい", en: "hot (temperature)", zh: "熱（溫度）" },
+                        { text: "つめたい", reading: "つめたい", en: "cold", zh: "冷" }
+                    ],
+                    expressions: [
+                        { text: "もし", reading: "もし", en: "if", zh: "如果" }
                     ]
                 }
             },
             {
                 day: 3,
                 categories: {
-                    grammar: [
-                        "095〜097：というのは〜（定義・意味）",
-                        "098：[普通形] と（確定条件・自然の理）",
-                        "099：[動詞て形]、〜（手段・原因）"
+                    grammar: ["106「〜たり〜たりします」", "107「名詞の後で」", "108「動詞た形の後で」", "109「名詞か名詞」"],
+                    nouns: [
+                        { text: "現金", reading: "げんきん", en: "cash", zh: "現金" },
+                        { text: "ハンカチ", reading: "ハンカチ", en: "handkerchief", zh: "手帕" },
+                        { text: "道", reading: "みち", en: "road / way", zh: "路" },
+                        { text: "橋", reading: "はし", en: "bridge", zh: "橋" },
+                        { text: "横断歩道", reading: "おうだんほどう", en: "crosswalk", zh: "斑馬線" },
+                        { text: "動物園", reading: "どうぶつえん", en: "zoo", zh: "動物園" },
+                        { text: "上野", reading: "うえの", en: "Ueno", zh: "上野" }
                     ],
-                    nouns: [
-                        { text: "パジャマ", reading: "パジャマ", en: "pajamas", zh: "睡衣" },
-                        { text: "ハイキング", reading: "ハイキング", en: "hiking", zh: "徒步旅行" },
-                        { text: "汗", reading: "あせ", en: "sweat", zh: "汗" },
-                        { text: "ラッシュ", reading: "ラッシュ", en: "rush hour", zh: "尖峰時段" },
-                        { text: "サラリーマン", reading: "サラリーマン", en: "office worker / salaryman", zh: "上班族" },
-                        { text: "独身", reading: "どくしん", en: "single / unmarried", zh: "單身" },
-                        { text: "金持ち", reading: "かねもち", en: "rich person", zh: "有錢人" },
-                        { text: "成人式", reading: "せいじんしき", en: "Coming of Age Day ceremony", zh: "成人式" },
-                        { text: "式", reading: "しき", en: "ceremony", zh: "典禮" },
-                        { text: "葉書", reading: "はがき", en: "postcard", zh: "明信片" },
-                        { text: "年賀状", reading: "ねんがじょう", en: "New Year's card", zh: "年賀卡" }
-                    ]
-                }
-            }
-        ]
-    },
-    {
-        lesson: 15,
-        title: "第15課",
-        days: [
-            {
-                day: 1,
-                categories: {
-                    grammar: ["100：動詞使役形の作り方"],
-                    nouns: [
-                        { text: "健康", reading: "けんこう", en: "health", zh: "健康" },
-                        { text: "小学校", reading: "しょうがっこう", en: "elementary school", zh: "小學" },
-                        { text: "中学校", reading: "ちゅうがっこう", en: "junior high school", zh: "中學" },
-                        { text: "小学生", reading: "しょうがくせい", en: "elementary school student", zh: "小學生" },
-                        { text: "中学生", reading: "ちゅうがくせい", en: "junior high school student", zh: "中學生" },
-                        { text: "高校生", reading: "こうこうせい", en: "high school student", zh: "高中生" },
-                        { text: "本社", reading: "ほんしゃ", en: "head office", zh: "總公司" },
-                        { text: "支社", reading: "ししゃ", en: "branch office", zh: "分公司" },
-                        { text: "ロボット", reading: "ロボット", en: "robot", zh: "機器人" },
-                        { text: "外国", reading: "がいこく", en: "foreign country", zh: "外國" },
-                        { text: "転勤(します)", reading: "てんきん(します)", en: "transfer (job)", zh: "調職" },
-                        { text: "省略", reading: "しょうりゃく", en: "omission", zh: "省略" }
+                    verbs: [
+                        { text: "わたります", reading: "わたります", en: "cross", zh: "過" },
+                        { text: "まがります", reading: "まがります", en: "turn", zh: "轉彎" },
+                        { text: "がんばります", reading: "がんばります", en: "do one's best / try hard", zh: "努力" },
+                        { text: "おもいだします", reading: "おもいだします", en: "remember / recall", zh: "想起" }
                     ]
                 }
             },
             {
-                day: 2,
+                day: 4,
                 categories: {
-                    grammar: [
-                        "101：動詞使役形の用法（許可・放任）",
-                        "102：[動詞ば形] ほど"
-                    ],
+                    grammar: ["110「動詞意向形」", "111「意向形と思います」"],
                     nouns: [
-                        { text: "上司", reading: "じょうし", en: "boss / superior", zh: "上司" },
-                        { text: "部下", reading: "ぶか", en: "subordinate", zh: "部下" },
-                        { text: "東", reading: "ひがし", en: "east", zh: "東" },
-                        { text: "西", reading: "にし", en: "west", zh: "西" },
-                        { text: "南", reading: "みなみ", en: "south", zh: "南" },
-                        { text: "北", reading: "きた", en: "north", zh: "北" },
-                        { text: "研究(します)", reading: "けんきゅう(します)", en: "research", zh: "研究" },
-                        { text: "チャレンジ(します)", reading: "チャレンジ(します)", en: "challenge", zh: "挑戰" }
+                        { text: "デザート", reading: "デザート", en: "dessert", zh: "甜點" }
                     ],
-                    adjectives: [
-                        { text: "偉い", reading: "えらい", en: "great / important", zh: "偉大" },
-                        { text: "熱心", reading: "ねっしん", en: "enthusiastic / diligent", zh: "熱心" }
+                    verbs: [
+                        { text: "やめます", reading: "やめます", en: "stop / quit", zh: "停止／放棄" },
+                        { text: "とまります", reading: "とまります", en: "stop (vehicle)", zh: "停下（車輛）" },
+                        { text: "のぼります", reading: "のぼります", en: "climb / go up", zh: "爬／登上" },
+                        { text: "ならいます", reading: "ならいます", en: "learn", zh: "學習" }
                     ]
                 }
             },
             {
-                day: 3,
+                day: 5,
                 categories: {
-                    grammar: ["103〜104：[名詞] のために / [動詞辞書形] ために"],
+                    grammar: ["112〜113「〜ほうがいいです」", "114〜116「〜くなります/なります」"],
                     nouns: [
-                        { text: "懐中電灯", reading: "かいちゅうでんとう", en: "flashlight", zh: "手電筒" },
-                        { text: "米", reading: "こめ", en: "rice", zh: "米" },
-                        { text: "インスタントラーメン", reading: "インスタントラーメン", en: "instant ramen", zh: "方便麵" },
-                        { text: "上達(します)", reading: "じょうたつ(します)", en: "improvement / progress", zh: "進步" },
-                        { text: "経験(します)", reading: "けいけん(します)", en: "experience", zh: "經驗" },
-                        { text: "リサイクル(します)", reading: "リサイクル(します)", en: "recycle", zh: "回收" }
-                    ]
-                }
-            }
-        ]
-    },
-    {
-        lesson: 16,
-        title: "第16課",
-        days: [
-            {
-                day: 1,
-                categories: {
-                    grammar: [
-                        "105：[無意志辞書形 / 可能形] ように",
-                        "106：[動詞ない形] ように"
+                        { text: "医者", reading: "いしゃ", en: "doctor", zh: "醫生" },
+                        { text: "セール", reading: "セール", en: "sale", zh: "特賣" },
+                        { text: "週末", reading: "しゅうまつ", en: "weekend", zh: "週末" },
+                        { text: "上着", reading: "うわぎ", en: "outer garment / jacket", zh: "外套" },
+                        { text: "横浜", reading: "よこはま", en: "Yokohama", zh: "橫濱" },
+                        { text: "中華街", reading: "ちゅうかがい", en: "Chinatown", zh: "中華街" }
                     ],
-                    nouns: [
-                        { text: "目覚まし時計", reading: "めざましどけい", en: "alarm clock", zh: "鬧鐘" },
-                        { text: "アラーム", reading: "アラーム", en: "alarm", zh: "警報" },
-                        { text: "海鮮", reading: "かいせん", en: "seafood", zh: "海鮮" },
-                        { text: "寝坊(します)", reading: "ねぼう(します)", en: "oversleep", zh: "睡過頭" },
-                        { text: "確認(します)", reading: "かくにん(します)", en: "confirmation / confirm", zh: "確認" },
-                        { text: "がっかり(します)", reading: "がっかり(します)", en: "disappointed", zh: "失望" },
-                        { text: "火傷(します)", reading: "やけど(します)", en: "burn", zh: "燙傷" }
+                    verbs: [
+                        { text: "かえます", reading: "かえます", en: "change", zh: "改變" },
+                        { text: "なります", reading: "なります", en: "become", zh: "變成" }
                     ],
-                    adjectives: [
-                        { text: "正しい", reading: "ただしい", en: "correct", zh: "正確" },
-                        { text: "得意", reading: "とくい", en: "good at", zh: "擅長" },
-                        { text: "苦手", reading: "にがて", en: "not good at", zh: "不擅長" }
-                    ]
-                }
-            },
-            {
-                day: 2,
-                categories: {
-                    grammar: [
-                        "107：[疑問詞] か",
-                        "108：[普通形] かどうか"
-                    ],
-                    nouns: [
-                        { text: "大学院", reading: "だいがくいん", en: "graduate school", zh: "研究所" },
-                        { text: "大学院生", reading: "だいがくいんせい", en: "graduate student", zh: "研究生" },
-                        { text: "ストロー", reading: "ストロー", en: "straw", zh: "吸管" },
-                        { text: "ろうそく", reading: "ろうそく", en: "candle", zh: "蠟燭" },
-                        { text: "イベント", reading: "イベント", en: "event", zh: "活動" },
-                        { text: "渋谷", reading: "しぶや", en: "Shibuya", zh: "澀谷" },
-                        { text: "賛成(します)", reading: "さんせい(します)", en: "agree", zh: "贊成" },
-                        { text: "反対(します)", reading: "はんたい(します)", en: "oppose", zh: "反對" }
-                    ]
-                }
-            },
-            {
-                day: 3,
-                categories: {
-                    grammar: [
-                        "109〜110：[形容詞] ＋動詞（副詞的用法）",
-                        "111：[名詞] で（原因）",
-                        "112：[名詞] しか [動詞否定]"
-                    ],
-                    nouns: [
-                        { text: "インフルエンザ", reading: "インフルエンザ", en: "influenza / flu", zh: "流感" },
-                        { text: "ストレス", reading: "ストレス", en: "stress", zh: "壓力" },
-                        { text: "火事", reading: "かじ", en: "fire", zh: "火災" },
-                        { text: "雷", reading: "かみなり", en: "thunder", zh: "雷" },
-                        { text: "ボート", reading: "ボート", en: "boat", zh: "船" },
-                        { text: "運動会", reading: "うんどうかい", en: "sports day", zh: "運動會" },
-                        { text: "延期(します)", reading: "えんき(します)", en: "postponement / postpone", zh: "延期" }
-                    ]
-                }
-            }
-        ]
-    },
-    {
-        lesson: 17,
-        title: "第17課",
-        days: [
-            {
-                day: 1,
-                categories: {
-                    grammar: [
-                        "113：[動詞ない形] で",
-                        "114：[動詞て形]、〜（付帯状況）",
-                        "115：[ます形 / 形容詞] すぎます"
-                    ],
-                    nouns: [
-                        { text: "刺身", reading: "さしみ", en: "sashimi", zh: "生魚片" },
-                        { text: "わさび", reading: "わさび", en: "wasabi", zh: "芥末" },
-                        { text: "ソース", reading: "ソース", en: "sauce", zh: "醬汁" },
-                        { text: "ドレッシング", reading: "ドレッシング", en: "dressing", zh: "沙拉醬" },
-                        { text: "ケチャップ", reading: "ケチャップ", en: "ketchup", zh: "番茄醬" },
-                        { text: "味噌", reading: "みそ", en: "miso", zh: "味噌" },
-                        { text: "化粧(します)", reading: "けしょう(します)", en: "makeup", zh: "化妝" }
-                    ],
-                    adjectives: [
-                        { text: "安全", reading: "あんぜん", en: "safe", zh: "安全" }
-                    ],
-                    expressions: [
-                        { text: "仕方がない", reading: "しかたがない", en: "can't be helped / no choice", zh: "沒辦法" }
-                    ]
-                }
-            },
-            {
-                day: 2,
-                categories: {
-                    grammar: [
-                        "116：におい / 音 / 声 / 味 がします",
-                        "117：[動詞て形] いきます（未来へ）",
-                        "118：[動詞て形] きます（過去から現在）"
-                    ],
-                    nouns: [
-                        { text: "体重", reading: "たいじゅう", en: "body weight", zh: "體重" },
-                        { text: "におい", reading: "におい", en: "smell / odor", zh: "氣味" },
-                        { text: "温度", reading: "おんど", en: "temperature", zh: "溫度" },
-                        { text: "管理会社", reading: "かんりがいしゃ", en: "management company", zh: "管理公司" }
-                    ]
-                }
-            }
-        ]
-    },
-    {
-        lesson: 18,
-        title: "第18課",
-        days: [
-            {
-                day: 1,
-                categories: {
-                    grammar: [
-                        "119：敬語対応関係",
-                        "120：敬語の授受表現（差し上げます、いただきます等）",
-                        "121：動詞受身形（尊敬の用法）"
-                    ],
-                    nouns: [
-                        { text: "報告書", reading: "ほうこくしょ", en: "report", zh: "報告書" },
-                        { text: "お礼(します)", reading: "おれい(します)", en: "thanks / gratitude", zh: "謝意" },
-                        { text: "感謝(します)", reading: "かんしゃ(します)", en: "gratitude / thank", zh: "感謝" },
-                        { text: "出勤(します)", reading: "しゅっきん(します)", en: "going to work", zh: "上班" },
-                        { text: "返事(します)", reading: "へんじ(します)", en: "reply / response", zh: "回覆" },
-                        { text: "注文(します)", reading: "ちゅうもん(します)", en: "order", zh: "點餐" },
-                        { text: "出席(します)", reading: "しゅっせき(します)", en: "attendance / attend", zh: "出席" },
-                        { text: "紹介(します)", reading: "しょうかい(します)", en: "introduction / introduce", zh: "介紹" },
-                        { text: "入学(します)", reading: "にゅうがく(します)", en: "entering school", zh: "入學" }
-                    ],
-                    expressions: [
-                        { text: "ぜひ", reading: "ぜひ", en: "by all means / certainly", zh: "一定" },
-                        { text: "先生方", reading: "せんせいがた", en: "teachers (plural honorific)", zh: "老師們（敬語）" },
-                        { text: "お世話になりました", reading: "おせわになりました", en: "Thank you for your care", zh: "受您照顧了" }
+                    naAdjectives: [
+                        { text: "しあわせ", reading: "しあわせ", en: "happy", zh: "幸福" }
                     ]
                 }
             }

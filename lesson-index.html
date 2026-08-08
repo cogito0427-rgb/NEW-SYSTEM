@@ -160,7 +160,7 @@
     <div class="container">
         <header>
             <h1>🎌 日本語学習システム</h1>
-            <p class="subtitle">初級Ⅱ 〇課〇日インデックス</p>
+            <p class="subtitle">初級Ⅰ 〇課〇日インデックス</p>
             <div class="level-navigation">
                 <a href="index.html" class="level-link">← 文法一覧へ</a>
             </div>
@@ -196,10 +196,12 @@
         const categoryNames = {
             grammar: '文法',
             nouns: '名詞',
-            adjectives: '形容詞',
-            verbs: '動詞',
+            iAdjectives: 'い形容詞',
+            naAdjectives: 'な形容詞',
             expressions: '表現',
-            counters: '数助詞'
+            counters: '数助詞',
+            verbs: '動詞',
+            adjectives: '形容詞'
         };
 
         function renderLessonList() {
@@ -275,9 +277,9 @@
                 div.className = 'content-item';
                 
                 if (typeof item === 'string') {
-                    // 文法の場合、リンクを追加 001：[名詞] は [名詞 / 動詞辞書形 こと] です -> id: 52
+                    // 文法の場合、リンクを追加 001「は〜です」 -> id: 1
                     if (category === 'grammar') {
-                        const match = item.match(/^(\d+)：/);
+                        const match = item.match(/^(\d+)「/);
                         if (match) {
                             const grammarId = parseInt(match[1]);
                             div.innerHTML = `<div class="text"><a href="index.html?id=${grammarId}" class="grammar-link">${item}</a></div>`;
