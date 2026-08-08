@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本語学習システム - 初級Ⅱ</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎌 日本語学習システム</h1>
+            <p class="subtitle">初級Ⅱ 文法学習</p>
+            <div class="level-navigation">
+                <a href="lesson-index.html" class="level-link">〇課〇日インデックス</a>
+                <a href="../japanese-learning-service/index.html" class="level-link">← 初級Ⅰへ</a>
+            </div>
+        </header>
+
+        <!-- 文法一覧ページ -->
+        <div id="grammarListPage" class="page active">
+            <div class="filter-section">
+                <h2>文法一覧（全121項目）</h2>
+                <div class="lesson-filter">
+                    <button class="filter-btn active" data-lesson="all">全て</button>
+                    <button class="filter-btn" data-lesson="1">第1課</button>
+                    <button class="filter-btn" data-lesson="2">第2課</button>
+                    <button class="filter-btn" data-lesson="3">第3課</button>
+                    <button class="filter-btn" data-lesson="4">第4課</button>
+                    <button class="filter-btn" data-lesson="5">第5課</button>
+                    <button class="filter-btn" data-lesson="6">第6課</button>
+                    <button class="filter-btn" data-lesson="7">第7課</button>
+                    <button class="filter-btn" data-lesson="8">第8課</button>
+                    <button class="filter-btn" data-lesson="9">第9課</button>
+                    <button class="filter-btn" data-lesson="10">第10課</button>
+                    <button class="filter-btn" data-lesson="11">第11課</button>
+                    <button class="filter-btn" data-lesson="12">第12課</button>
+                    <button class="filter-btn" data-lesson="13">第13課</button>
+                    <button class="filter-btn" data-lesson="14">第14課</button>
+                    <button class="filter-btn" data-lesson="15">第15課</button>
+                    <button class="filter-btn" data-lesson="16">第16課</button>
+                    <button class="filter-btn" data-lesson="17">第17課</button>
+                    <button class="filter-btn" data-lesson="18">第18課</button>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="文法を検索...">
+                </div>
+                <div class="connection-filter">
+                    <label for="connectionSelect">接続：</label>
+                    <select id="connectionSelect">
+                        <option value="all">全て</option>
+                        <option value="名詞">名詞</option>
+                        <option value="動詞ます形">動詞ます形</option>
+                        <option value="動詞て形">動詞て形</option>
+                        <option value="動詞辞書形">動詞辞書形</option>
+                        <option value="動詞ない形">動詞ない形</option>
+                        <option value="動詞普通形">動詞普通形</option>
+                        <option value="動詞た形">動詞た形</option>
+                        <option value="動詞ば形">動詞ば形</option>
+                        <option value="動詞可能形">動詞可能形</option>
+                        <option value="動詞命令形">動詞命令形</option>
+                        <option value="動詞禁止形">動詞禁止形</option>
+                        <option value="動詞使役形">動詞使役形</option>
+                        <option value="動詞受身形">動詞受身形</option>
+                        <option value="い形容詞">い形容詞</option>
+                        <option value="な形容詞">な形容詞</option>
+                    </select>
+                </div>
+                <div class="usage-filter">
+                    <label for="usageSelect">用法：</label>
+                    <select id="usageSelect">
+                        <option value="all">全て</option>
+                        <option value="変化">変化</option>
+                        <option value="逆接">逆接</option>
+                        <option value="条件">条件</option>
+                        <option value="時間">時間</option>
+                        <option value="経験">経験</option>
+                        <option value="敬語">敬語</option>
+                        <option value="目的">目的</option>
+                        <option value="比較">比較</option>
+                        <option value="理由">理由</option>
+                        <option value="推量">推量</option>
+                        <option value="命令">命令</option>
+                        <option value="可能">可能</option>
+                        <option value="受身">受身</option>
+                        <option value="使役">使役</option>
+                        <option value="様態">様態</option>
+                        <option value="伝聞">伝聞</option>
+                        <option value="決意">決意</option>
+                        <option value="義務">義務</option>
+                        <option value="状態">状態</option>
+                        <option value="定義">定義</option>
+                        <option value="引用">引用</option>
+                        <option value="程度">程度</option>
+                        <option value="感覚">感覚</option>
+                        <option value="準備">準備</option>
+                        <option value="結果">結果</option>
+                    </select>
+                </div>
+            </div>
+            <div id="grammarList" class="grammar-list"></div>
+        </div>
+
+        <!-- 文法詳細ページ -->
+        <div id="grammarDetailPage" class="page">
+            <button class="back-btn" id="backToList">← 文法一覧に戻る</button>
+            <div id="grammarDetail" class="grammar-detail"></div>
+        </div>
+
+        <!-- 練習ページ -->
+        <div id="practicePage" class="page">
+            <button class="back-btn" id="backToDetail">← 文法詳細に戻る</button>
+            <div id="practiceContent" class="practice-content"></div>
+        </div>
+
+        <!-- 動画モーダル -->
+        <div id="videoModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal" id="closeVideoModal">&times;</span>
+                <div id="videoContainer" class="video-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="grammar-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
